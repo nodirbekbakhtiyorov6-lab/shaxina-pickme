@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Приключение Шахины: Ultimate AAA Edition 💖👑</title>
+    <title>Приключение Шахины: Next-Gen Edition 👑✨</title>
     <style>
         * {
             box-sizing: border-box;
@@ -16,95 +16,73 @@
             width: 100%;
             height: 100%;
             height: 100dvh;
-            background: #030206;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #020104;
+            font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
             overflow: hidden;
             position: fixed;
             touch-action: none;
             overscroll-behavior: none;
         }
-
         body {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 20px;
-            background: linear-gradient(180deg, rgba(15, 12, 26, 0.98), rgba(8, 6, 15, 0.95));
-            z-index: 5;
+            padding: 10px 18px;
+            background: rgba(10, 8, 20, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+            border-bottom: 2px solid rgba(255, 42, 109, 0.4);
+            box-shadow: 0 4px 25px rgba(255, 42, 109, 0.25);
             flex-shrink: 0;
-            border-bottom: 2px solid rgba(255, 112, 166, 0.5);
-            box-shadow: 0 4px 30px rgba(255, 112, 166, 0.2);
         }
-
         .header-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
-
-        .menu-btn-small {
-            background: linear-gradient(135deg, #ff70a6, #ff2a6d);
+        .menu-btn {
+            background: linear-gradient(135deg, #ff2a6d, #d10048);
             border: none;
             color: #fff;
-            padding: 7px 16px;
-            font-size: 0.85rem;
-            border-radius: 14px;
+            padding: 7px 14px;
+            font-size: 0.8rem;
+            border-radius: 10px;
             cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(255, 42, 109, 0.5);
+            font-weight: 700;
+            box-shadow: 0 3px 12px rgba(255, 42, 109, 0.5);
             transition: transform 0.1s;
         }
-        .menu-btn-small:active { transform: scale(0.92); }
-
+        .menu-btn:active { transform: scale(0.9); }
         h1 {
             margin: 0;
-            font-size: 1rem;
-            background: linear-gradient(135deg, #ffd1dc, #ff70a6);
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #fff, #ff70a6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 10px rgba(255, 112, 166, 0.7));
         }
-
-        .hud-info {
+        .hud-stats {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
-
-        .level-indicator {
-            font-size: 0.9rem;
-            color: #ffb703;
-            font-weight: bold;
-            text-shadow: 0 0 8px rgba(255, 183, 3, 0.6);
-        }
-
-        .score-indicator {
-            font-size: 0.9rem;
-            color: #4ade80;
-            font-weight: bold;
-            text-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-        }
-
-        .hearts {
-            font-size: 1.05rem;
-            letter-spacing: 3px;
-            filter: drop-shadow(0 0 8px rgba(255, 71, 87, 0.9));
-        }
+        .hud-score { color: #05ffa1; text-shadow: 0 0 10px rgba(5,255,161,0.5); }
+        .hud-lives { font-size: 1rem; letter-spacing: 2px; }
+        .hud-lvl { color: #ffb800; text-shadow: 0 0 10px rgba(255,184,0,0.5); }
 
         #game-container {
             position: relative;
             flex: 1;
             width: 100%;
-            background: #050308;
             overflow: hidden;
+            background: #020104;
         }
-
         canvas {
             display: block;
             width: 100%;
@@ -116,52 +94,47 @@
             display: flex;
             justify-content: space-between;
             width: 100%;
-            padding: 14px 20px 30px 20px;
-            background: linear-gradient(0deg, rgba(8, 6, 15, 0.98), rgba(15, 12, 26, 0.95));
-            gap: 16px;
+            padding: 12px 18px 24px 18px;
+            background: rgba(10, 8, 20, 0.95);
+            backdrop-filter: blur(12px);
+            gap: 14px;
             z-index: 10;
             flex-shrink: 0;
-            border-top: 2px solid rgba(255, 112, 166, 0.5);
-            box-shadow: 0 -4px 30px rgba(0,0,0,0.9);
+            border-top: 2px solid rgba(255, 42, 109, 0.4);
+            box-shadow: 0 -4px 25px rgba(0,0,0,0.8);
         }
-
         .dir-group {
             display: flex;
-            gap: 14px;
-            flex: 1.4;
+            gap: 12px;
+            flex: 1.3;
         }
-
-        .btn {
-            background: rgba(255, 255, 255, 0.07);
-            border: 2px solid rgba(255, 112, 166, 0.6);
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 42, 109, 0.5);
             color: #fff;
-            font-size: 1.6rem;
-            border-radius: 20px;
+            font-size: 1.5rem;
+            border-radius: 18px;
             cursor: pointer;
-            font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 0 12px rgba(255,112,166,0.15);
             flex: 1;
-            height: 74px;
-            touch-action: none;
-            transition: all 0.1s;
+            height: 70px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5), inset 0 0 10px rgba(255,42,109,0.1);
+            transition: all 0.08s ease;
         }
-
-        .btn:active, .btn.pressed {
-            background: rgba(255, 112, 166, 0.4);
+        .ctrl-btn:active, .ctrl-btn.pressed {
+            background: rgba(255, 42, 109, 0.35);
             border-color: #ff2a6d;
             transform: scale(0.92);
-            box-shadow: 0 0 25px rgba(255, 42, 109, 0.8);
+            box-shadow: 0 0 20px rgba(255, 42, 109, 0.7);
         }
-
         .jump-btn {
-            background: rgba(255, 112, 166, 0.25);
+            background: rgba(255, 42, 109, 0.2);
             border-color: #ff2a6d;
             flex: 1;
-            height: 74px;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
+            font-weight: 700;
         }
 
         .screen {
@@ -171,691 +144,466 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(5, 3, 10, 0.96);
+            background: rgba(3, 2, 7, 0.95);
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 25px;
-            z-index: 25;
+            padding: 24px;
+            z-index: 30;
             backdrop-filter: blur(16px);
-            overflow-y: auto;
         }
-
         #main-menu {
             display: flex;
-            background: radial-gradient(circle at center, #231238 0%, #050308 100%);
-            padding: 30px;
+            background: radial-gradient(circle at center, #1b0a2a 0%, #030207 100%);
         }
-
-        .menu-logo {
-            font-size: 4rem;
-            margin-bottom: 10px;
-            animation: floatLogo 3s ease-in-out infinite;
-            filter: drop-shadow(0 0 25px rgba(255, 112, 166, 0.9));
-        }
-
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        #main-menu h2 {
-            font-size: 2rem;
-            margin: 5px 0 15px 0;
-            background: linear-gradient(135deg, #ff70a6, #ffb703);
+        .menu-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #ff70a6, #ffb800, #05ffa1);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 15px rgba(255, 112, 166, 0.6));
+            filter: drop-shadow(0 0 20px rgba(255,112,166,0.6));
         }
-
-        .welcome-msg {
-            font-size: 0.95rem;
+        .menu-sub {
+            font-size: 0.9rem;
             color: #ffd1dc;
-            margin-bottom: 25px;
-            font-weight: 500;
-            max-width: 380px;
+            max-width: 360px;
             line-height: 1.5;
-            background: rgba(255, 112, 166, 0.12);
-            padding: 14px 18px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 112, 166, 0.35);
-            box-shadow: 0 4px 20px rgba(255, 112, 166, 0.2);
+            margin-bottom: 24px;
+            background: rgba(255, 42, 109, 0.12);
+            border: 1px solid rgba(255, 42, 109, 0.3);
+            padding: 12px 16px;
+            border-radius: 14px;
         }
-
-        .level-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            width: 100%;
-            max-width: 380px;
-            margin-bottom: 15px;
-        }
-
-        .level-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 112, 166, 0.35);
-            border-radius: 16px;
-            padding: 12px 18px;
-            color: white;
-            cursor: pointer;
-            text-align: left;
+        .level-select {
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 360px;
+            margin-bottom: 16px;
+        }
+        .lvl-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 42, 109, 0.3);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
             justify-content: space-between;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            align-items: center;
+            transition: all 0.2s;
         }
-
-        .level-card:hover, .level-card:active {
-            background: rgba(255, 112, 166, 0.2);
-            border-color: #ff70a6;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 112, 166, 0.4);
+        .lvl-card:active {
+            background: rgba(255, 42, 109, 0.25);
+            border-color: #ff2a6d;
+            transform: scale(0.97);
         }
-
-        .level-card h3 {
-            margin: 0 0 4px 0;
-            font-size: 1rem;
-            color: #ffb703;
-        }
-
-        .level-card span {
-            font-size: 0.8rem;
-            color: #b0b0c0;
-        }
-
-        .level-card .icon-preview {
-            font-size: 1.8rem;
-            filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
-        }
-
-        .screen h2 {
-            font-size: 1.8rem;
-            margin: 0.5rem 0;
-            color: #ff70a6;
-        }
-        #lose-screen h2 { color: #ff4757; }
-
-        .screen p {
-            font-size: 0.95rem;
-            max-width: 340px;
-            line-height: 1.5;
-            color: #d0d0e0;
-            margin: 0 0 25px 0;
-        }
-
-        .restart-btn {
-            background: linear-gradient(135deg, #ff70a6, #ff2a6d);
+        .lvl-card h3 { margin: 0 0 3px 0; font-size: 0.95rem; color: #ffb800; text-align: left; }
+        .lvl-card span { font-size: 0.75rem; color: #aaa; text-align: left; }
+        .action-btn {
+            background: linear-gradient(135deg, #ff2a6d, #b8003a);
             color: white;
             border: none;
             padding: 14px 32px;
-            font-size: 1.05rem;
-            border-radius: 28px;
+            font-size: 1rem;
+            border-radius: 24px;
             cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 25px rgba(255, 42, 109, 0.7);
-            pointer-events: auto;
-            transition: transform 0.1s;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(255, 42, 109, 0.6);
         }
-        .restart-btn:active { transform: scale(0.95); }
-
-        .sound-toggle {
-            margin-top: 12px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.25);
-            color: #fff;
-            padding: 9px 18px;
-            border-radius: 14px;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
+        .action-btn:active { transform: scale(0.95); }
     </style>
 </head>
 <body>
 
     <header>
         <div class="header-left">
-            <button class="menu-btn-small" id="openMenuBtn">🏠 Меню</button>
-            <h1 id="levelTitle">Шахина: AAA Edition</h1>
+            <button class="menu-btn" id="menuBtn">🏠 Меню</button>
+            <h1 id="lvlTitleHeader">Шахина: Next-Gen</h1>
         </div>
-        <div class="hud-info">
-            <div class="score-indicator" id="scoreDisplay">💎 0</div>
-            <div class="level-indicator" id="levelIndicator">Ур. 1/5</div>
-            <div class="hearts" id="heartsDisplay">❤️❤️❤️</div>
+        <div class="hud-stats">
+            <div class="hud-score" id="scoreH">💎 0</div>
+            <div class="hud-lvl" id="lvlH">Ур 1/4</div>
+            <div class="hud-lives" id="livesH">❤️❤️❤️</div>
         </div>
     </header>
 
     <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
+        <canvas id="cvs"></canvas>
 
         <div id="main-menu" class="screen">
-            <div class="menu-logo">👑💎✨</div>
-            <h2>Приключение Шахины</h2>
-            <div class="welcome-msg">«Добро пожаловать в потрясающий обновленный мир! Абсолютно новые уникальные локации, прорисованные фоны, летающие птицы и потрясающая графика созданы специально для тебя, Шахина! 🌟»</div>
-            <div class="level-grid" id="levelGrid"></div>
-            <button class="sound-toggle" id="soundToggleBtn">🎵 Музыка: Вкл</button>
+            <div style="font-size: 3.5rem; margin-bottom: 5px;">👑💎✨</div>
+            <div class="menu-title">Приключение Шахины</div>
+            <div class="menu-sub">«Абсолютно новый игровой движок! Плавная физика, динамические эффекты света, сочные партиклы, живые враги и великолепная графика для нашей принцессы! 🚀»</div>
+            <div class="level-select" id="lvlListContainer"></div>
+            <button class="menu-btn" id="soundToggle" style="padding: 10px 20px; font-size: 0.85rem; margin-top: 5px;">🎵 Звук: Вкл</button>
         </div>
 
         <div id="win-screen" class="screen">
-            <h2>Триумф! 🎉</h2>
-            <p id="winScoreText">Ты прошла все новые миры! Шахина — непревзойденная королева видеоигр! Гордимся тобой на 100%! ❤️👑</p>
-            <button class="restart-btn" id="winRestart">В главное меню</button>
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">🎉👑</div>
+            <h2 class="menu-title">Мир покорен!</h2>
+            <p class="menu-sub" id="winText">Ты безупречно прошла все испытания! Шахина — абсолютная чемпионка и невероятная умница! ❤️</p>
+            <button class="action-btn" id="winMenuBtn">В главное меню</button>
         </div>
 
-        <div id="next-level-screen" class="screen">
-            <h2>Великолепно! ✨</h2>
-            <p id="nextLevelText">Уровень пройден безупречно! Отправляемся в следующий удивительный мир?</p>
-            <button class="restart-btn" id="nextLevelBtn">Следующий уровень</button>
+        <div id="next-screen" class="screen">
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">✨🏆</div>
+            <h2 class="menu-title" style="font-size: 1.8rem;">Уровень пройден!</h2>
+            <p class="menu-sub" id="nextText">Великолепный результат! Переходим к следующему невероятному этапу?</p>
+            <button class="action-btn" id="nextLvlBtn">Далее 🚀</button>
         </div>
 
         <div id="lose-screen" class="screen">
-            <h2>Не сдавайся, Шахина! 💪</h2>
-            <p>Ты сможешь преодолеть любое препятствие! Давай попробуем еще разок, победа близко!</p>
-            <button class="restart-btn" id="loseRestart">Повторить попытку</button>
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">💪🔥</div>
+            <h2 class="menu-title" style="color: #ff4757;">Не сдавайся!</h2>
+            <p class="menu-sub">Шахина способна преодолеть любые преграды! Давай попробуем еще разок, победа уже близко!</p>
+            <button class="action-btn" id="retryBtn">Повторить попытку</button>
         </div>
     </div>
 
     <div class="controls">
         <div class="dir-group">
-            <button class="btn" id="leftBtn">⬅️</button>
-            <button class="btn" id="rightBtn">➡️</button>
+            <button class="ctrl-btn" id="leftB">⬅️</button>
+            <button class="ctrl-btn" id="rightB">➡️</button>
         </div>
-        <button class="btn jump-btn" id="jumpBtn">Прыжок ⬆️</button>
+        <button class="ctrl-btn jump-btn" id="jumpB">Прыжок ⬆️</button>
     </div>
 
     <script>
-        // --- АУДИО СИСТЕМА ---
-        let soundEnabled = true;
-        let audioCtx = null;
+        // --- ПРОДВИНУТАЯ АУДИО СИСТЕМА ---
+        let soundOn = true;
+        let actx = null;
 
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+        function initSound() {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === 'suspended') actx.resume();
         }
 
-        function playSound(type) {
-            if (!soundEnabled) return;
-            initAudio();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+        function playSFX(type) {
+            if (!soundOn) return;
+            initSound();
+            if (!actx) return;
+            let t = actx.currentTime;
+            let osc = actx.createOscillator();
+            let gain = actx.createGain();
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
+            gain.connect(actx.destination);
 
             if (type === 'jump') {
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(240, now);
-                osc.frequency.exponentialRampToValueAtTime(500, now + 0.18);
-                gain.gain.setValueAtTime(0.12, now);
-                gain.gain.linearRampToValueAtTime(0, now + 0.18);
-                osc.start(now);
-                osc.stop(now + 0.18);
-            } else if (type === 'gem') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(659.25, now);
-                osc.frequency.setValueAtTime(987.77, now + 0.08);
-                gain.gain.setValueAtTime(0.15, now);
-                gain.gain.linearRampToValueAtTime(0, now + 0.25);
-                osc.start(now);
-                osc.stop(now + 0.25);
-            } else if (type === 'hit') {
+                osc.frequency.setValueAtTime(220, t);
+                osc.frequency.exponentialRampToValueAtTime(580, t + 0.15);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.linearRampToValueAtTime(0, t + 0.15);
+                osc.start(t); osc.stop(t + 0.15);
+            } else if (type === 'coin') {
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(140, now);
-                osc.frequency.linearRampToValueAtTime(70, now + 0.2);
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.linearRampToValueAtTime(0, now + 0.2);
-                osc.start(now);
-                osc.stop(now + 0.2);
+                osc.frequency.setValueAtTime(587.33, t);
+                osc.frequency.setValueAtTime(880, t + 0.08);
+                gain.gain.setValueAtTime(0.15, t);
+                gain.gain.linearRampToValueAtTime(0, t + 0.22);
+                osc.start(t); osc.stop(t + 0.22);
+            } else if (type === 'hit') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, t);
+                osc.frequency.linearRampToValueAtTime(50, t + 0.2);
+                gain.gain.setValueAtTime(0.2, t);
+                gain.gain.linearRampToValueAtTime(0, t + 0.2);
+                osc.start(t); osc.stop(t + 0.2);
             } else if (type === 'win') {
-                const chord = [523.25, 659.25, 783.99, 1046.50];
-                chord.forEach((f, idx) => {
-                    const o = audioCtx.createOscillator();
-                    const g = audioCtx.createGain();
-                    o.type = 'sine';
-                    o.connect(g);
-                    g.connect(audioCtx.destination);
-                    o.frequency.setValueAtTime(f, now + idx * 0.1);
-                    g.gain.setValueAtTime(0.15, now + idx * 0.1);
-                    g.gain.linearRampToValueAtTime(0, now + idx * 0.1 + 0.25);
-                    o.start(now + idx * 0.1);
-                    o.stop(now + idx * 0.1 + 0.25);
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                    let o = actx.createOscillator();
+                    let g = actx.createGain();
+                    o.connect(g); g.connect(actx.destination);
+                    o.frequency.setValueAtTime(f, t + i * 0.1);
+                    g.gain.setValueAtTime(0.15, t + i * 0.1);
+                    g.gain.linearRampToValueAtTime(0, t + i * 0.1 + 0.3);
+                    o.start(t + i * 0.1); o.stop(t + i * 0.1 + 0.3);
                 });
             }
         }
 
-        let musicInterval = null;
-        function startBGM() {
-            if (musicInterval) clearInterval(musicInterval);
-            const songNotes = [349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 392.00, 440.00];
-            let step = 0;
-            musicInterval = setInterval(() => {
-                if (!soundEnabled || isInMenu) return;
-                initAudio();
-                if (!audioCtx) return;
+        // --- ИГРОВОЙ ДВИЖОК И РЕНДЕР ---
+        const cvs = document.getElementById('cvs');
+        const ctx = cvs.getContext('2d');
 
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                
-                osc.type = 'sine';
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+        const VW = 800;
+        let VH = 450;
 
-                osc.frequency.setValueAtTime(songNotes[step], now);
-                gain.gain.setValueAtTime(0.03, now);
-                gain.gain.linearRampToValueAtTime(0, now + 0.4);
-
-                osc.start(now);
-                osc.stop(now + 0.4);
-
-                step = (step + 1) % songNotes.length;
-            }, 420);
+        function resize() {
+            cvs.width = cvs.parentElement.clientWidth;
+            cvs.height = cvs.parentElement.clientHeight;
+            VH = VW * (cvs.height / cvs.width);
         }
+        window.addEventListener('resize', resize);
+        resize();
 
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-
-        const VIEW_WIDTH = 720;
-        let VIEW_HEIGHT = 460;
-
-        function resizeCanvas() {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
-            VIEW_HEIGHT = VIEW_WIDTH * (canvas.height / canvas.width);
-            if (!isInMenu) setupLevel();
-        }
-        window.addEventListener('resize', resizeCanvas);
-
-        let currentLevel = 1;
+        let curLvl = 1;
         let lives = 3;
         let score = 0;
-        let isInMenu = true;
-        let gameWon = false;
-        let gameOver = false;
-        let levelCleared = false;
-        let invulnerableTimer = 0;
-        let floatingTexts = [];
-        let particles = [];
-        let bgStars = [];
-        let backgroundSceneryElements = [];
+        let inMenu = true;
+        let isWin = false;
+        let isLose = false;
+        let isNext = false;
+        let invulTime = 0;
 
-        for(let i=0; i<80; i++) {
-            bgStars.push({
-                x: Math.random() * 10000,
-                y: Math.random() * VIEW_HEIGHT,
-                size: Math.random() * 2.5 + 0.8,
+        let particles = [];
+        let floatTexts = [];
+        let stars = [];
+        let bgElements = [];
+
+        for(let i=0; i<100; i++) {
+            stars.push({
+                x: Math.random() * 12000,
+                y: Math.random() * VH,
+                size: Math.random() * 2.2 + 0.5,
                 alpha: Math.random(),
-                speed: Math.random() * 0.02 + 0.008
+                speed: Math.random() * 0.015 + 0.005
             });
         }
 
         const player = {
-            x: 80,
-            y: 0,
-            width: 44,
-            height: 62,
-            speed: 5.8,
-            dx: 0,
-            dy: 0,
-            jumpPower: -13,
-            gravity: 0.58,
-            grounded: false
+            x: 100, y: 0,
+            w: 42, h: 60,
+            dx: 0, dy: 0,
+            speed: 6.2,
+            jumpPower: -13.8,
+            gravity: 0.6,
+            grounded: false,
+            animTimer: 0
         };
 
         let platforms = [];
         let enemies = [];
-        let flag = { x: 0, y: 0, width: 55, height: 110 };
-        let levelLength = 7500;
+        let goal = { x: 0, y: 0, w: 60, h: 120 };
+        let mapLen = 8000;
 
-        // Новые уровни с детальными темами, фонами и летающими/прыгающими птицами/монстрами
-        const levelThemes = {
-            1: { 
-                name: "Ур. 1: Кристальная Долина рассвета", 
-                icon: "🌄", 
-                sky1: "#0b1021", sky2: "#1f2942", sky3: "#3b5278", 
-                ground1: "#0a261d", ground2: "#134e38", 
-                platformColor: "#10b981", accentColor: "#34d399",
-                bgType: "crystal_valley",
-                enemyName: "Летающий кристальный птенец",
-                enemyType: "bird_flutter"
-            },
-            2: { 
-                name: "Ур. 2: Небесные Сады Сакуры", 
-                icon: "🌸", 
-                sky1: "#1d0c24", sky2: "#3b174a", sky3: "#6b217a", 
-                ground1: "#3b0730", ground2: "#6b1156", 
-                platformColor: "#ec4899", accentColor: "#f472b6",
-                bgType: "sakura_gardens",
-                enemyName: "Розовая небесная птица",
-                enemyType: "bird_swoop"
-            },
-            3: { 
-                name: "Ур. 3: Затерянный Храм Эфира", 
-                icon: "🏛️", 
-                sky1: "#05111a", sky2: "#0d2b45", sky3: "#1b4965", 
-                ground1: "#102a43", ground2: "#243b53", 
-                platformColor: "#0284c7", accentColor: "#38bdf8",
-                bgType: "ether_temple",
-                enemyName: "Гарпия древнего храма",
-                enemyType: "bird_fly"
-            },
-            4: { 
-                name: "Ур. 4: Огненная Цитадель Дракона", 
-                icon: "🔥", 
-                sky1: "#1a0505", sky2: "#3d0c0c", sky3: "#7f1d1d", 
-                ground1: "#450a0a", ground2: "#7f1d1d", 
-                platformColor: "#f97316", accentColor: "#fb923c",
-                bgType: "dragon_citadel",
-                enemyName: "Огненный феникс",
-                enemyType: "bird_fire"
-            },
-            5: { 
-                name: "Ур. 5: Неоновый Космический Дворец", 
-                icon: "🌌", 
-                sky1: "#02020a", sky2: "#0f0826", sky3: "#2e1065", 
-                ground1: "#090514", ground2: "#1e1b4b", 
-                platformColor: "#8b5cf6", accentColor: "#a78bfa",
-                bgType: "space_palace",
-                enemyName: "Космический дрон-птица",
-                enemyType: "bird_cyber"
-            }
+        const levelsData = {
+            1: { name: "Ур. 1: Неоновый Кибер-Город", icon: "🏙️", sky1: "#060312", sky2: "#190b30", sky3: "#3b1454", pCol: "#ff2a6d", accent: "#05ffa1", enemy: "Кибер-дрон" },
+            2: { name: "Ур. 2: Долина Розовой Сакуры", icon: "🌸", sky1: "#120516", sky2: "#2d0b38", sky3: "#5c156e", pCol: "#ff70a6", accent: "#ffd1dc", enemy: "Лепестковый дух" },
+            3: { name: "Ур. 3: Затерянные Руины Эфира", icon: "🏛️", sky1: "#020d1a", sky2: "#08203d", sky3: "#12406e", pCol: "#00b4d8", accent: "#90e0ef", enemy: "Страж храма" },
+            4: { name: "Ур. 4: Огненная Цитадель Дракона", icon: "🔥", sky1: "#1a0404", sky2: "#3b0c0c", sky3: "#7a1a1a", pCol: "#f77f00", accent: "#fcbf49", enemy: "Магмовый монстр" }
         };
 
-        const levelGrid = document.getElementById('levelGrid');
-        for (let i = 1; i <= 5; i++) {
-            const card = document.createElement('div');
-            card.className = 'level-card';
-            card.innerHTML = `
-                <div>
-                    <h3>${levelThemes[i].name}</h3>
-                    <span>${levelThemes[i].enemyName} на пути</span>
-                </div>
-                <div class="icon-preview">${levelThemes[i].icon}</div>
-            `;
-            card.addEventListener('click', () => {
-                initAudio();
-                currentLevel = i;
-                startLevel();
-            });
-            levelGrid.appendChild(card);
+        const lvlListContainer = document.getElementById('lvlListContainer');
+        for (let i = 1; i <= 4; i++) {
+            let card = document.createElement('div');
+            card.className = 'lvl-card';
+            card.innerHTML = `<div><h3>${levelsData[i].name}</h3><span>Враги: ${levelsData[i].enemy}</span></div><div style="font-size:1.6rem">${levelsData[i].icon}</div>`;
+            card.onclick = () => { initSound(); curLvl = i; startG(); };
+            lvlListContainer.appendChild(card);
         }
 
-        document.getElementById('soundToggleBtn').addEventListener('click', () => {
-            soundEnabled = !soundEnabled;
-            document.getElementById('soundToggleBtn').innerText = soundEnabled ? "🎵 Музыка: Вкл" : "🔇 Музыка: Выкл";
-            if (soundEnabled) initAudio();
-        });
+        document.getElementById('soundToggle').onclick = () => {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').innerText = soundOn ? "🎵 Звук: Вкл" : "🔇 Звук: Выкл";
+            if (soundOn) initSound();
+        };
 
-        function startLevel() {
-            isInMenu = false;
-            lives = 3;
-            score = 0;
-            gameWon = false;
-            gameOver = false;
-            levelCleared = false;
-            floatingTexts = [];
-            particles = [];
-            document.getElementById('main-menu').style.display = 'none';
-            document.getElementById('win-screen').style.display = 'none';
-            document.getElementById('lose-screen').style.display = 'none';
-            document.getElementById('next-level-screen').style.display = 'none';
-            setupLevel();
-            startBGM();
+        function startG() {
+            inMenu = false; isWin = false; isLose = false; isNext = false;
+            lives = 3; score = 0; invulTime = 0;
+            particles = []; floatTexts = [];
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            buildLevel();
         }
 
-        function setupLevel() {
-            const groundY = VIEW_HEIGHT - 65;
-            levelLength = 7000 + (currentLevel * 900);
-
-            platforms = [
-                { x: 0, y: groundY, width: levelLength, height: 65, type: 'ground' }
-            ];
-
+        function buildLevel() {
+            let groundY = VH - 60;
+            mapLen = 7500 + curLvl * 1000;
+            platforms = [{ x: 0, y: groundY, w: mapLen, h: 60, type: 'ground' }];
             enemies = [];
-            backgroundSceneryElements = [];
+            bgElements = [];
 
-            // Генерация декоративных деталей фона для максимальной детализации
-            for(let bx = 100; bx < levelLength; bx += 350) {
-                backgroundSceneryElements.push({
-                    x: bx + Math.random() * 80,
-                    y: groundY - (120 + Math.random() * 150),
-                    type: currentLevel
-                });
+            // Фоновые элементы декора
+            for (let bx = 150; bx < mapLen; bx += 320) {
+                bgElements.push({ x: bx + Math.random()*50, y: groundY - (100 + Math.random()*160), type: curLvl });
             }
-            
-            let pCount = Math.floor(levelLength / 220);
-            for (let i = 1; i <= pCount; i++) {
-                let px = 300 + (i * 220) + (Math.random() * 30 - 15);
-                let pWidth = 120 + Math.random() * 50;
-                let pHeight = 24;
-                let py = VIEW_HEIGHT - 160 - (i % 2 === 0 ? 70 : 0) - (Math.random() * 35);
-                
-                platforms.push({ x: px, y: py, width: pWidth, height: pHeight, type: 'brick' });
 
-                // Добавляем летающих/прыгающих птиц и монстров на платформы или в воздух над ними
+            // Платформы и враги
+            let count = Math.floor(mapLen / 240);
+            for (let i = 1; i <= count; i++) {
+                let px = 350 + i * 240 + (Math.random() * 40 - 20);
+                let pw = 130 + Math.random() * 60;
+                let ph = 22;
+                let py = VH - 170 - (i % 2 === 0 ? 75 : 0) - (Math.random() * 40);
+                platforms.push({ x: px, y: py, w: pw, h: ph, type: 'plat' });
+
                 if (i % 2 === 0 || i % 3 === 0) {
                     enemies.push({
-                        x: px + 20,
-                        y: py - 45 - (Math.random() * 30),
-                        width: 38,
-                        height: 36,
-                        speed: 1.8 + currentLevel * 0.3,
-                        minX: px - 20,
-                        maxX: px + pWidth,
-                        dir: 1,
-                        type: currentLevel,
-                        floatOffset: Math.random() * 100,
-                        baseY: py - 45
+                        x: px + 20, y: py - 40,
+                        w: 36, h: 36,
+                        speed: 1.8 + curLvl * 0.35,
+                        minX: px - 10, maxX: px + pw,
+                        dir: 1, floatSeed: Math.random() * 50,
+                        baseY: py - 40
                     });
                 }
             }
 
-            // Дополнительные патрульные враги
-            for (let gx = 500; gx < levelLength - 500; gx += 480) {
+            // Наземные патрули
+            for (let gx = 600; gx < mapLen - 500; gx += 450) {
                 enemies.push({
-                    x: gx,
-                    y: groundY - 45,
-                    width: 38,
-                    height: 36,
-                    speed: 1.9 + currentLevel * 0.25,
-                    minX: gx - 140,
-                    maxX: gx + 160,
-                    dir: 1,
-                    type: currentLevel,
-                    floatOffset: Math.random() * 100,
-                    baseY: groundY - 45
+                    x: gx, y: groundY - 42,
+                    w: 36, h: 36,
+                    speed: 2.0 + curLvl * 0.25,
+                    minX: gx - 150, maxX: gx + 150,
+                    dir: 1, floatSeed: Math.random() * 50,
+                    baseY: groundY - 42
                 });
             }
 
-            flag.x = levelLength - 400;
-            flag.y = groundY - 110;
+            goal.x = mapLen - 380;
+            goal.y = groundY - 120;
 
-            player.x = 80;
-            player.y = groundY - player.height;
-            player.dx = 0;
-            player.dy = 0;
+            player.x = 100;
+            player.y = groundY - player.h;
+            player.dx = 0; player.dy = 0;
 
-            document.getElementById('levelTitle').innerText = levelThemes[currentLevel].name;
-            document.getElementById('levelIndicator').innerText = `Ур. ${currentLevel}/5`;
+            document.getElementById('lvlTitleHeader').innerText = levelsData[curLvl].name;
+            document.getElementById('lvlH').innerText = `Ур ${curLvl}/4`;
             updateHUD();
         }
 
-        resizeCanvas();
-
         function updateHUD() {
             let hStr = '';
-            for (let i = 0; i < 3; i++) {
-                hStr += i < lives ? '❤️' : '🖤';
-            }
-            document.getElementById('heartsDisplay').innerText = hStr;
-            document.getElementById('scoreDisplay').innerText = `💎 ${score}`;
+            for(let i=0; i<3; i++) hStr += i < lives ? '❤️' : '🖤';
+            document.getElementById('livesH').innerText = hStr;
+            document.getElementById('scoreH').innerText = `💎 ${score}`;
         }
 
         const keys = {};
         window.addEventListener('keydown', e => { keys[e.code] = true; });
         window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-        function bindTouch(id, code) {
-            const el = document.getElementById(id);
+        function setTouch(id, code) {
+            let el = document.getElementById(id);
             if (!el) return;
-            const activate = (e) => { e.preventDefault(); initAudio(); keys[code] = true; el.classList.add('pressed'); };
-            const deactivate = (e) => { e.preventDefault(); keys[code] = false; el.classList.remove('pressed'); };
-
-            el.addEventListener('touchstart', activate, {passive: false});
-            el.addEventListener('touchend', deactivate, {passive: false});
-            el.addEventListener('touchcancel', deactivate, {passive: false});
-            el.addEventListener('mousedown', activate);
-            el.addEventListener('mouseup', deactivate);
-            el.addEventListener('mouseleave', deactivate);
+            let start = e => { e.preventDefault(); initSound(); keys[code] = true; el.classList.add('pressed'); };
+            let end = e => { e.preventDefault(); keys[code] = false; el.classList.remove('pressed'); };
+            el.addEventListener('touchstart', start, {passive:false});
+            el.addEventListener('touchend', end, {passive:false});
+            el.addEventListener('touchcancel', end, {passive:false});
+            el.addEventListener('mousedown', start);
+            el.addEventListener('mouseup', end);
+            el.addEventListener('mouseleave', end);
         }
-        bindTouch('leftBtn', 'ArrowLeft');
-        bindTouch('rightBtn', 'ArrowRight');
-        bindTouch('jumpBtn', 'Space');
+        setTouch('leftB', 'ArrowLeft');
+        setTouch('rightB', 'ArrowRight');
+        setTouch('jumpB', 'Space');
 
-        document.getElementById('openMenuBtn').addEventListener('click', () => {
-            isInMenu = true;
+        document.getElementById('menuBtn').onclick = () => {
+            inMenu = true;
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
             document.getElementById('main-menu').style.display = 'flex';
-            document.getElementById('win-screen').style.display = 'none';
-            document.getElementById('lose-screen').style.display = 'none';
-            document.getElementById('next-level-screen').style.display = 'none';
-        });
-
-        document.getElementById('winRestart').addEventListener('click', () => {
-            isInMenu = true;
-            document.getElementById('win-screen').style.display = 'none';
+        };
+        document.getElementById('winMenuBtn').onclick = () => {
+            inMenu = true;
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
             document.getElementById('main-menu').style.display = 'flex';
-        });
-
-        document.getElementById('loseRestart').addEventListener('click', () => {
-            lives = 3;
-            gameOver = false;
+        };
+        document.getElementById('retryBtn').onclick = () => {
             document.getElementById('lose-screen').style.display = 'none';
-            setupLevel();
-            startBGM();
-        });
+            startG();
+        };
+        document.getElementById('nextLvlBtn').onclick = () => {
+            document.getElementById('next-screen').style.display = 'none';
+            curLvl++;
+            startG();
+        };
 
-        document.getElementById('nextLevelBtn').addEventListener('click', () => {
-            levelCleared = false;
-            document.getElementById('next-level-screen').style.display = 'none';
-            currentLevel++;
-            setupLevel();
-            startBGM();
-        });
-
-        let cameraX = 0;
+        let camX = 0;
 
         function update() {
-            if (isInMenu || gameWon || gameOver || levelCleared) return;
+            if (inMenu || isWin || isLose || isNext) return;
 
-            if (invulnerableTimer > 0) invulnerableTimer--;
+            if (invulTime > 0) invulTime--;
 
-            particles.forEach((p, index) => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.alpha -= 0.03;
-                if (p.alpha <= 0) particles.splice(index, 1);
+            // Анимация частиц и текста
+            particles.forEach((p, idx) => {
+                p.x += p.vx; p.y += p.vy; p.alpha -= 0.03;
+                if (p.alpha <= 0) particles.splice(idx, 1);
+            });
+            floatTexts.forEach((ft, idx) => {
+                ft.y -= 1.2; ft.alpha -= 0.02;
+                if (ft.alpha <= 0) floatTexts.splice(idx, 1);
             });
 
-            floatingTexts.forEach((ft, index) => {
-                ft.y -= 1.2;
-                ft.alpha -= 0.02;
-                if (ft.alpha <= 0) floatingTexts.splice(index, 1);
-            });
-
+            // Управление игроком
             player.dx = 0;
-            if (keys['ArrowLeft'] || keys['KeyA']) player.dx = -player.speed;
-            if (keys['ArrowRight'] || keys['KeyD']) player.dx = player.speed;
+            if (keys['ArrowLeft'] || keys['KeyA']) { player.dx = -player.speed; player.animTimer++; }
+            if (keys['ArrowRight'] || keys['KeyD']) { player.dx = player.speed; player.animTimer++; }
 
             if ((keys['Space'] || keys['ArrowUp'] || keys['W']) && player.grounded) {
                 player.dy = player.jumpPower;
                 player.grounded = false;
-                playSound('jump');
+                playSFX('jump');
+                // Пыль под ногами
+                for(let i=0; i<6; i++) {
+                    particles.push({ x: player.x + player.w/2, y: player.y + player.h, vx: (Math.random()-0.5)*4, vy: -Math.random()*3, alpha: 1, color: '#fff' });
+                }
             }
 
             player.dy += player.gravity;
 
+            // Горизонтальное движение и коллизии
             player.x += player.dx;
             platforms.forEach(p => {
-                if (
-                    player.x < p.x + p.width &&
-                    player.x + player.width > p.x &&
-                    player.y < p.y + p.height &&
-                    player.y + player.height > p.y
-                ) {
-                    if (player.dx > 0) player.x = p.x - player.width;
-                    else if (player.dx < 0) player.x = p.x + player.width;
+                if (player.x < p.x + p.w && player.x + player.w > p.x && player.y < p.y + p.h && player.y + player.h > p.y) {
+                    if (player.dx > 0) player.x = p.x - player.w;
+                    else if (player.dx < 0) player.x = p.x + p.w;
                 }
             });
 
+            // Вертикальное движение и коллизии
             player.y += player.dy;
             player.grounded = false;
             platforms.forEach(p => {
-                if (
-                    player.x < p.x + p.width &&
-                    player.x + player.width > p.x &&
-                    player.y < p.y + p.height &&
-                    player.y + player.height > p.y
-                ) {
+                if (player.x < p.x + p.w && player.x + player.w > p.x && player.y < p.y + p.h && player.y + player.h > p.y) {
                     if (player.dy > 0) {
-                        player.y = p.y - player.height;
+                        player.y = p.y - player.h;
                         player.dy = 0;
                         player.grounded = true;
                     } else if (player.dy < 0) {
-                        player.y = p.y + p.height;
+                        player.y = p.y + p.h;
                         player.dy = 0;
                     }
                 }
             });
 
-            // Обновление врагов (летающие и прыгающие птицы/монстры)
-            enemies.forEach(en => {
+            // Враги
+            enemies.forEach((en, idx) => {
                 en.x += en.speed * en.dir;
                 if (en.x > en.maxX || en.x < en.minX) en.dir *= -1;
-                
-                // Синусоидальное полетное движение для птиц
-                en.floatOffset += 0.08;
-                en.y = en.baseY + Math.sin(en.floatOffset) * 18;
+                en.floatSeed += 0.1;
+                en.y = en.baseY + Math.sin(en.floatSeed) * 12;
 
-                if (
-                    player.x < en.x + en.width &&
-                    player.x + player.width > en.x &&
-                    player.y < en.y + en.height &&
-                    player.y + player.height > en.y
-                ) {
-                    if (player.dy > 0 && player.y + player.height - player.dy <= en.y + 16) {
-                        enemies.splice(enemies.indexOf(en), 1);
-                        player.dy = -11;
+                if (player.x < en.x + en.w && player.x + player.w > en.x && player.y < en.y + en.h && player.y + player.h > en.y) {
+                    if (player.dy > 0 && player.y + player.h - player.dy <= en.y + 18) {
+                        // Победа над врагом сверху
+                        enemies.splice(idx, 1);
+                        player.dy = -12;
                         score += 1;
                         updateHUD();
-                        playSound('gem');
-                        floatingTexts.push({ x: en.x, y: en.y - 12, text: "+1 💎", alpha: 1.0 });
+                        playSFX('coin');
+                        floatTexts.push({ x: en.x, y: en.y - 15, text: "+1 💎", alpha: 1.0 });
 
-                        for (let i = 0; i < 14; i++) {
-                            particles.push({
-                                x: en.x + 20,
-                                y: en.y + 18,
-                                vx: (Math.random() - 0.5) * 9,
-                                vy: (Math.random() - 0.5) * 9,
-                                alpha: 1.0,
-                                color: '#34d399'
-                            });
+                        for(let i=0; i<12; i++) {
+                            particles.push({ x: en.x + 18, y: en.y + 18, vx: (Math.random()-0.5)*8, vy: (Math.random()-0.5)*8, alpha: 1.0, color: '#05ffa1' });
                         }
                     } else {
-                        if (invulnerableTimer === 0) {
+                        if (invulTime === 0) {
                             lives--;
                             updateHUD();
-                            playSound('hit');
-                            invulnerableTimer = 65;
-                            player.dy = -9;
+                            playSFX('hit');
+                            invulTime = 70;
+                            player.dy = -8;
                             if (lives <= 0) {
-                                gameOver = true;
+                                isLose = true;
                                 document.getElementById('lose-screen').style.display = 'flex';
                             }
                         }
@@ -863,332 +611,181 @@
                 }
             });
 
-            if (player.y > VIEW_HEIGHT + 100) {
-                lives = 0;
-                updateHUD();
-                playSound('hit');
-                gameOver = true;
+            // Падение в пропасть
+            if (player.y > VH + 100) {
+                lives = 0; updateHUD(); playSFX('hit');
+                isLose = true;
                 document.getElementById('lose-screen').style.display = 'flex';
             }
 
-            if (
-                player.x < flag.x + flag.width &&
-                player.x + player.width > flag.x &&
-                player.y < flag.y + flag.height &&
-                player.y + player.height > flag.y
-            ) {
-                playSound('win');
-                if (currentLevel < 5) {
-                    levelCleared = true;
-                    document.getElementById('nextLevelText').innerText = `Шахина, ты блестяще покорила главу ${currentLevel}! Собрано сокровищ: ${score}. Невероятно!`;
-                    document.getElementById('next-level-screen').style.display = 'flex';
+            // Финиш
+            if (player.x < goal.x + goal.w && player.x + player.w > goal.x && player.y < goal.y + goal.h && player.y + player.h > goal.y) {
+                playSFX('win');
+                if (curLvl < 4) {
+                    isNext = true;
+                    document.getElementById('nextText').innerText = `Шахина великолепно прошла уровень ${curLvl}! Собрано сокровищ: ${score}. Переходим дальше?`;
+                    document.getElementById('next-screen').style.display = 'flex';
                 } else {
-                    gameWon = true;
-                    document.getElementById('winScoreText').innerText = `Потрясающе! Все 5 миров пройдены! Шахина — самая умная, легендарная и великолепная принцесса! Итоговый счет: ${score} 💎`;
+                    isWin = true;
+                    document.getElementById('winText').innerText = `Все 4 мира покорены! Шахина — самая потрясающая, умная и легендарная принцесса! Итоговый счет: ${score} 💎`;
                     document.getElementById('win-screen').style.display = 'flex';
                 }
             }
 
-            cameraX = player.x - VIEW_WIDTH * 0.3;
-            if (cameraX < 0) cameraX = 0;
-            if (cameraX > levelLength - VIEW_WIDTH) cameraX = levelLength - VIEW_WIDTH;
+            // Плавная камера
+            let targetCamX = player.x - VW * 0.3;
+            if (targetCamX < 0) targetCamX = 0;
+            if (targetCamX > mapLen - VW) targetCamX = mapLen - VW;
+            camX += (targetCamX - camX) * 0.1;
         }
 
         function draw() {
-            ctx.setTransform(canvas.width / VIEW_WIDTH, 0, 0, canvas.height / VIEW_HEIGHT, 0, 0);
+            ctx.setTransform(cvs.width / VW, 0, 0, cvs.height / VH, 0, 0);
 
-            const theme = levelThemes[currentLevel];
-            let skyGradient = ctx.createLinearGradient(0, 0, 0, VIEW_HEIGHT);
-            skyGradient.addColorStop(0, theme.sky1);
-            skyGradient.addColorStop(0.5, theme.sky2);
-            skyGradient.addColorStop(1, theme.sky3);
-            ctx.fillStyle = skyGradient;
-            ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+            let th = levelsData[curLvl];
+            let bgGrad = ctx.createLinearGradient(0, 0, 0, VH);
+            bgGrad.addColorStop(0, th.sky1);
+            bgGrad.addColorStop(0.5, th.sky2);
+            bgGrad.addColorStop(1, th.sky3);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, VW, VH);
 
-            if (isInMenu) {
+            if (inMenu) {
                 ctx.setTransform(1, 0, 0, 1, 0, 0);
                 return;
             }
 
-            // Мерцающие звезды
-            bgStars.forEach(star => {
-                star.alpha += star.speed;
-                if(star.alpha > 1 || star.alpha < 0.2) star.speed *= -1;
-                ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-                ctx.fillRect((star.x - cameraX * 0.25) % levelLength, star.y, star.size, star.size);
+            // Звезды с мерцанием
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0.2) s.speed *= -1;
+                ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+                ctx.fillRect((s.x - camX * 0.2) % mapLen, s.y, s.size, s.size);
             });
 
             ctx.save();
-            ctx.translate(-cameraX, 0);
+            ctx.translate(-camX, 0);
 
-            // Уникальный красивый детальный фон для каждого уровня
-            const bgType = theme.bgType;
-            if (bgType === "crystal_valley") {
-                ctx.fillStyle = 'rgba(52, 211, 153, 0.25)';
-                for (let hx = 0; hx < levelLength; hx += 300) {
-                    ctx.beginPath();
-                    ctx.moveTo(hx, VIEW_HEIGHT - 65);
-                    ctx.lineTo(hx + 150, VIEW_HEIGHT - 320);
-                    ctx.lineTo(hx + 300, VIEW_HEIGHT - 65);
-                    ctx.fill();
-                }
-            } else if (bgType === "sakura_gardens") {
-                ctx.fillStyle = 'rgba(236, 72, 153, 0.22)';
-                for (let sx = 50; sx < levelLength; sx += 340) {
-                    ctx.fillRect(sx, VIEW_HEIGHT - 310, 22, 245);
-                    ctx.beginPath();
-                    ctx.arc(sx + 11, VIEW_HEIGHT - 310, 65, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            } else if (bgType === "ether_temple") {
-                ctx.fillStyle = 'rgba(2, 132, 199, 0.25)';
-                for (let tx = 80; tx < levelLength; tx += 400) {
-                    ctx.fillRect(tx, VIEW_HEIGHT - 350, 110, 285);
-                    ctx.beginPath();
-                    ctx.arc(tx + 55, VIEW_HEIGHT - 350, 55, Math.PI, 0, false);
-                    ctx.fill();
-                }
-            } else if (bgType === "dragon_citadel") {
-                ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
-                for (let dx = 60; dx < levelLength; dx += 360) {
-                    ctx.beginPath();
-                    ctx.moveTo(dx, VIEW_HEIGHT - 65);
-                    ctx.lineTo(dx + 70, VIEW_HEIGHT - 340);
-                    ctx.lineTo(dx + 140, VIEW_HEIGHT - 65);
-                    ctx.fill();
-                }
-            } else if (bgType === "space_palace") {
-                ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
-                for (let px = 90; px < levelLength; px += 380) {
-                    ctx.fillRect(px, VIEW_HEIGHT - 380, 90, 315);
-                    ctx.fillStyle = 'rgba(236, 72, 153, 0.5)';
-                    ctx.fillRect(px + 15, VIEW_HEIGHT - 310, 60, 8);
-                    ctx.fillRect(px + 15, VIEW_HEIGHT - 210, 60, 8);
-                    ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
-                }
-            }
-
-            // Детальные элементы декораций на заднем плане
-            backgroundSceneryElements.forEach(sc => {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+            // Фоновые силуэты
+            bgElements.forEach(el => {
+                ctx.fillStyle = 'rgba(255,255,255,0.04)';
+                ctx.fillRect(el.x, el.y, 70, 250);
                 ctx.beginPath();
-                ctx.arc(sc.x, sc.y, 25, 0, Math.PI * 2);
+                ctx.arc(el.x + 35, el.y, 35, Math.PI, 0);
                 ctx.fill();
             });
 
-            // Платформы с прорисовкой
+            // Платформы с неон-подсветкой
             platforms.forEach(p => {
                 if (p.type === 'ground') {
-                    ctx.fillStyle = theme.ground1;
-                    ctx.fillRect(p.x, p.y, p.width, p.height);
-                    ctx.fillStyle = theme.ground2;
-                    ctx.fillRect(p.x, p.y, p.width, 22);
-                    
-                    ctx.fillStyle = theme.accentColor;
-                    for (let tx = p.x; tx < p.x + p.width; tx += 30) {
-                        ctx.fillRect(tx, p.y, 15, 6);
-                    }
+                    ctx.fillStyle = '#080612';
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                    ctx.fillStyle = th.pCol;
+                    ctx.fillRect(p.x, p.y, p.w, 6);
                 } else {
-                    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-                    ctx.fillRect(p.x + 6, p.y + p.height, p.width, 6);
-
-                    ctx.fillStyle = theme.platformColor;
-                    ctx.fillRect(p.x, p.y, p.width, p.height);
-
-                    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-                    ctx.fillRect(p.x, p.y, p.width, 6);
-
-                    ctx.fillStyle = 'rgba(0,0,0,0.35)';
-                    for (let bx = p.x + 24; bx < p.x + p.width; bx += 38) {
-                        ctx.fillRect(bx, p.y + 6, 3, p.height - 6);
-                    }
-
-                    ctx.fillStyle = theme.accentColor;
-                    ctx.fillRect(p.x, p.y, p.width, 2);
+                    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+                    ctx.fillRect(p.x + 4, p.y + p.h, p.w, 8);
+                    ctx.fillStyle = '#110c22';
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                    ctx.fillStyle = th.pCol;
+                    ctx.fillRect(p.x, p.y, p.w, 6);
+                    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                    ctx.fillRect(p.x, p.y, p.w, 2);
                 }
             });
 
-            // Враги: Летающие и прыгающие птицы / монстры для каждого уровня
+            // Враги
             enemies.forEach(en => {
-                const ex = en.x;
-                const ey = en.y;
-
                 ctx.fillStyle = 'rgba(0,0,0,0.3)';
                 ctx.beginPath();
-                ctx.ellipse(ex + 19, ey + 42, 14, 5, 0, 0, Math.PI * 2);
+                ctx.ellipse(en.x + 18, en.y + 36, 14, 5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                if (en.type === 1) {
-                    // Кристальная птица
-                    ctx.fillStyle = '#34d399';
-                    ctx.beginPath();
-                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
-                    ctx.fill();
-                    // Крылья
-                    ctx.fillStyle = '#10b981';
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 4, ey + 18);
-                    ctx.lineTo(ex - 10, ey + 6 + Math.sin(en.floatOffset * 2) * 10);
-                    ctx.lineTo(ex + 10, ey + 24);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 34, ey + 18);
-                    ctx.lineTo(ex + 48, ey + 6 + Math.sin(en.floatOffset * 2) * 10);
-                    ctx.lineTo(ex + 28, ey + 24);
-                    ctx.fill();
-                    // Клюв и глаза
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.fillRect(en.dir > 0 ? ex + 28 : ex + 2, ey + 16, 8, 5);
-                    ctx.fillStyle = '#fff';
-                    ctx.fillRect(ex + 12, ey + 12, 5, 5);
-                    ctx.fillRect(ex + 22, ey + 12, 5, 5);
-                } else if (en.type === 2) {
-                    // Розовая птица сакуры
-                    ctx.fillStyle = '#f472b6';
-                    ctx.beginPath();
-                    ctx.arc(ex + 19, ey + 18, 16, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#ec4899';
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 4, ey + 16);
-                    ctx.lineTo(ex - 12, ey + 2 + Math.sin(en.floatOffset * 2) * 12);
-                    ctx.lineTo(ex + 12, ey + 22);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 34, ey + 16);
-                    ctx.lineTo(ex + 50, ey + 2 + Math.sin(en.floatOffset * 2) * 12);
-                    ctx.lineTo(ex + 26, ey + 22);
-                    ctx.fill();
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.fillRect(en.dir > 0 ? ex + 29 : ex + 1, ey + 16, 9, 5);
-                } else if (en.type === 3) {
-                    // Гарпия храма
-                    ctx.fillStyle = '#38bdf8';
-                    ctx.beginPath();
-                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#0284c7';
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 2, ey + 15);
-                    ctx.lineTo(ex - 14, ey + 8 + Math.sin(en.floatOffset * 2) * 10);
-                    ctx.lineTo(ex + 10, ey + 22);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 36, ey + 15);
-                    ctx.lineTo(ex + 52, ey + 8 + Math.sin(en.floatOffset * 2) * 10);
-                    ctx.lineTo(ex + 28, ey + 22);
-                    ctx.fill();
-                    ctx.fillStyle = '#facc15';
-                    ctx.fillRect(ex + 12, ey + 13, 5, 5);
-                    ctx.fillRect(ex + 22, ey + 13, 5, 5);
-                } else if (en.type === 4) {
-                    // Огненный феникс
-                    ctx.fillStyle = '#fb923c';
-                    ctx.beginPath();
-                    ctx.arc(ex + 19, ey + 18, 16, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#f97316';
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 4, ey + 16);
-                    ctx.lineTo(ex - 12, ey + 4 + Math.sin(en.floatOffset * 2) * 12);
-                    ctx.lineTo(ex + 12, ey + 24);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 34, ey + 16);
-                    ctx.lineTo(ex + 50, ey + 4 + Math.sin(en.floatOffset * 2) * 12);
-                    ctx.lineTo(ex + 26, ey + 24);
-                    ctx.fill();
-                    ctx.fillStyle = '#ef4444';
-                    ctx.fillRect(ex + 10, ey + 10, 6, 6);
-                } else {
-                    // Космический дрон-птица
-                    ctx.fillStyle = '#a78bfa';
-                    ctx.beginPath();
-                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#8b5cf6';
-                    ctx.fillRect(ex + 2, ey + 14, 34, 8);
-                    ctx.fillStyle = '#f43f5e';
-                    ctx.fillRect(ex + 14, ey + 15, 10, 6);
-                }
+                ctx.fillStyle = th.accent;
+                ctx.beginPath();
+                ctx.arc(en.x + 18, en.y + 18, 16, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Крылья / детали врага
+                ctx.fillStyle = th.pCol;
+                ctx.fillRect(en.x + (en.dir > 0 ? 22 : 2), en.y + 14, 12, 8);
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(en.x + 12, en.y + 12, 4, 4);
+                ctx.fillRect(en.x + 20, en.y + 12, 4, 4);
             });
 
-            // Частицы
+            // Партиклы
             particles.forEach(pt => {
                 ctx.fillStyle = pt.color;
                 ctx.globalAlpha = pt.alpha;
-                ctx.fillRect(pt.x, pt.y, 6, 6);
+                ctx.fillRect(pt.x, pt.y, 5, 5);
                 ctx.globalAlpha = 1.0;
             });
 
-            // Всплывающие тексты очков
-            floatingTexts.forEach(ft => {
-                ctx.fillStyle = `rgba(52, 211, 153, ${ft.alpha})`;
-                ctx.font = 'bold 18px sans-serif';
-                ctx.shadowColor = '#34d399';
+            // Всплывающие очки
+            floatTexts.forEach(ft => {
+                ctx.fillStyle = `rgba(5, 255, 161, ${ft.alpha})`;
+                ctx.font = 'bold 16px sans-serif';
+                ctx.shadowColor = '#05ffa1';
                 ctx.shadowBlur = 10;
                 ctx.fillText(ft.text, ft.x, ft.y);
                 ctx.shadowBlur = 0;
             });
 
-            // Финишный флаг
-            ctx.fillStyle = '#ff70a6';
-            ctx.fillRect(flag.x, flag.y, flag.width, flag.height);
-            ctx.fillStyle = '#ff97b7';
-            ctx.fillRect(flag.x - 10, flag.y - 50, flag.width + 20, 50);
-            ctx.font = '46px sans-serif';
-            ctx.fillText('👑', flag.x + 2, flag.y - 56);
+            // Финишный портал
+            ctx.fillStyle = th.accent;
+            ctx.fillRect(goal.x, goal.y, goal.w, goal.h);
+            ctx.fillStyle = 'rgba(255,255,255,0.4)';
+            ctx.fillRect(goal.x + 10, goal.y + 10, goal.w - 20, goal.h - 20);
+            ctx.font = '40px sans-serif';
+            ctx.fillText('👑', goal.x + 8, goal.y + 70);
 
-            // ОБНОВЛЕННАЯ МОДЕЛЬКА ПРИНЦЕССЫ ШАХИНЫ (Детальная в стиле AAA)
-            if (invulnerableTimer === 0 || Math.floor(invulnerableTimer / 5) % 2 === 0) {
-                const px = player.x;
-                const py = player.y;
+            // МОДЕЛЬКА ПРИНЦЕССЫ ШАХИНЫ (Ультрадетализированная)
+            if (invulTime === 0 || Math.floor(invulTime / 4) % 2 === 0) {
+                let px = player.x;
+                let py = player.y;
 
-                // Тень персонажа
-                ctx.fillStyle = 'rgba(0,0,0,0.4)';
-                ctx.fillRect(px + 4, py + player.height - 4, player.width - 8, 5);
+                // Тень
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.fillRect(px + 4, py + player.h - 4, player.w - 8, 5);
 
-                // Пышное бальное платье принцессы с градиентом
+                // Пышное платье с градиентом
                 ctx.fillStyle = '#ff2a6d';
-                ctx.fillRect(px + 6, py + 24, player.width - 12, player.height - 24);
+                ctx.fillRect(px + 4, py + 22, player.w - 8, player.h - 22);
                 ctx.fillStyle = '#ff70a6';
-                ctx.fillRect(px + 2, py + 48, player.width - 4, 14);
-                
-                // Корсет платья
-                ctx.fillStyle = '#ffd1dc';
-                ctx.fillRect(px + 10, py + 24, player.width - 20, 14);
+                ctx.fillRect(px + 2, py + 46, player.w - 4, 14);
 
-                // Голова / лицо
-                ctx.fillStyle = '#ffb703';
-                ctx.fillRect(px + 7, py + 4, player.width - 14, 22);
+                // Корсет
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(px + 8, py + 22, player.w - 16, 12);
 
+                // Лицо / волосы
+                ctx.fillStyle = '#ffb800';
+                ctx.fillRect(px + 6, py + 4, player.w - 12, 20);
                 ctx.fillStyle = '#fff0f3';
-                ctx.fillRect(px + 10, py + 10, player.width - 20, 14);
-                ctx.fillStyle = '#1e1b4b';
-                ctx.fillRect(px + 13, py + 14, 3, 4);
-                ctx.fillRect(px + 28, py + 14, 3, 4);
+                ctx.fillRect(px + 9, py + 8, player.w - 18, 12);
                 
-                // Румянец
-                ctx.fillStyle = '#ff70a6';
-                ctx.fillRect(px + 11, py + 19, 4, 2);
-                ctx.fillRect(px + 29, py + 19, 4, 2);
+                // Глазки
+                ctx.fillStyle = '#190b30';
+                ctx.fillRect(px + 12, py + 12, 3, 4);
+                ctx.fillRect(px + 26, py + 12, 3, 4);
 
-                // Корона принцессы (высоко детализированная золотая с драгоценностями)
-                ctx.fillStyle = '#fbbf24';
+                // Корона принцессы Шахины
+                ctx.fillStyle = '#ffb800';
                 ctx.beginPath();
                 ctx.moveTo(px + 6, py + 4);
-                ctx.lineTo(px + 11, py - 8);
-                ctx.lineTo(px + 17, py + 1);
-                ctx.lineTo(px + 22, py - 10);
-                ctx.lineTo(px + 27, py + 1);
-                ctx.lineTo(px + 33, py - 8);
-                ctx.lineTo(px + 38, py + 4);
+                ctx.lineTo(px + 10, py - 7);
+                ctx.lineTo(px + 16, py + 2);
+                ctx.lineTo(px + 21, py - 9);
+                ctx.lineTo(px + 26, py + 2);
+                ctx.lineTo(px + 31, py - 7);
+                ctx.lineTo(px + 35, py + 4);
                 ctx.closePath();
                 ctx.fill();
 
-                // Драгоценный камень на короне
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(px + 20, py - 4, 4, 4);
+                // Рубиновый камень в короне
+                ctx.fillStyle = '#ff2a6d';
+                ctx.fillRect(px + 19, py - 3, 4, 4);
             }
 
             ctx.restore();
