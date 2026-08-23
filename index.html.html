@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Приключение Шахины: Мега Эдишн 💖👑</title>
+    <title>Приключение Шахины: Ultimate AAA Edition 💖👑</title>
     <style>
         * {
             box-sizing: border-box;
@@ -16,7 +16,7 @@
             width: 100%;
             height: 100%;
             height: 100dvh;
-            background: #050508;
+            background: #030206;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
             position: fixed;
@@ -34,74 +34,74 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 18px;
-            background: linear-gradient(180deg, rgba(22, 18, 38, 0.98), rgba(10, 8, 20, 0.95));
+            padding: 12px 20px;
+            background: linear-gradient(180deg, rgba(15, 12, 26, 0.98), rgba(8, 6, 15, 0.95));
             z-index: 5;
             flex-shrink: 0;
-            border-bottom: 2px solid rgba(255, 112, 166, 0.4);
-            box-shadow: 0 4px 25px rgba(255, 112, 166, 0.15);
+            border-bottom: 2px solid rgba(255, 112, 166, 0.5);
+            box-shadow: 0 4px 30px rgba(255, 112, 166, 0.2);
         }
 
         .header-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .menu-btn-small {
-            background: linear-gradient(135deg, #ff70a6, #ff3366);
+            background: linear-gradient(135deg, #ff70a6, #ff2a6d);
             border: none;
             color: #fff;
-            padding: 6px 14px;
-            font-size: 0.8rem;
-            border-radius: 12px;
+            padding: 7px 16px;
+            font-size: 0.85rem;
+            border-radius: 14px;
             cursor: pointer;
             font-weight: bold;
-            box-shadow: 0 3px 15px rgba(255, 51, 102, 0.5);
+            box-shadow: 0 4px 15px rgba(255, 42, 109, 0.5);
             transition: transform 0.1s;
         }
         .menu-btn-small:active { transform: scale(0.92); }
 
         h1 {
             margin: 0;
-            font-size: 0.9rem;
-            background: linear-gradient(135deg, #ff9ebb, #ff5c8d);
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ffd1dc, #ff70a6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 8px rgba(255, 143, 171, 0.6));
+            filter: drop-shadow(0 0 10px rgba(255, 112, 166, 0.7));
         }
 
         .hud-info {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
         }
 
         .level-indicator {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #ffb703;
             font-weight: bold;
-            text-shadow: 0 0 8px rgba(255, 183, 3, 0.5);
+            text-shadow: 0 0 8px rgba(255, 183, 3, 0.6);
         }
 
         .score-indicator {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #4ade80;
             font-weight: bold;
-            text-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+            text-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
         }
 
         .hearts {
-            font-size: 1rem;
+            font-size: 1.05rem;
             letter-spacing: 3px;
-            filter: drop-shadow(0 0 6px rgba(255, 71, 87, 0.8));
+            filter: drop-shadow(0 0 8px rgba(255, 71, 87, 0.9));
         }
 
         #game-container {
             position: relative;
             flex: 1;
             width: 100%;
-            background: #0d0a14;
+            background: #050308;
             overflow: hidden;
         }
 
@@ -116,52 +116,52 @@
             display: flex;
             justify-content: space-between;
             width: 100%;
-            padding: 12px 18px 28px 18px;
-            background: linear-gradient(0deg, rgba(10, 8, 20, 0.98), rgba(22, 18, 38, 0.95));
-            gap: 15px;
+            padding: 14px 20px 30px 20px;
+            background: linear-gradient(0deg, rgba(8, 6, 15, 0.98), rgba(15, 12, 26, 0.95));
+            gap: 16px;
             z-index: 10;
             flex-shrink: 0;
-            border-top: 2px solid rgba(255, 112, 166, 0.4);
-            box-shadow: 0 -4px 25px rgba(0,0,0,0.8);
+            border-top: 2px solid rgba(255, 112, 166, 0.5);
+            box-shadow: 0 -4px 30px rgba(0,0,0,0.9);
         }
 
         .dir-group {
             display: flex;
-            gap: 12px;
-            flex: 1.3;
+            gap: 14px;
+            flex: 1.4;
         }
 
         .btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 2px solid rgba(255, 112, 166, 0.5);
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 112, 166, 0.6);
             color: #fff;
-            font-size: 1.5rem;
-            border-radius: 18px;
+            font-size: 1.6rem;
+            border-radius: 20px;
             cursor: pointer;
             font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.5), inset 0 0 10px rgba(255,112,166,0.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 0 12px rgba(255,112,166,0.15);
             flex: 1;
-            height: 70px;
+            height: 74px;
             touch-action: none;
             transition: all 0.1s;
         }
 
         .btn:active, .btn.pressed {
-            background: rgba(255, 112, 166, 0.35);
-            border-color: #ff3366;
-            transform: scale(0.93);
-            box-shadow: 0 0 20px rgba(255, 51, 102, 0.7);
+            background: rgba(255, 112, 166, 0.4);
+            border-color: #ff2a6d;
+            transform: scale(0.92);
+            box-shadow: 0 0 25px rgba(255, 42, 109, 0.8);
         }
 
         .jump-btn {
-            background: rgba(255, 112, 166, 0.2);
-            border-color: #ff3366;
+            background: rgba(255, 112, 166, 0.25);
+            border-color: #ff2a6d;
             flex: 1;
-            height: 70px;
-            font-size: 1.1rem;
+            height: 74px;
+            font-size: 1.15rem;
         }
 
         .screen {
@@ -171,72 +171,72 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(8, 6, 14, 0.95);
+            background: rgba(5, 3, 10, 0.96);
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 25px;
             z-index: 25;
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
             overflow-y: auto;
         }
 
         #main-menu {
             display: flex;
-            background: radial-gradient(circle at center, #2b1d4e 0%, #07050a 100%);
-            padding: 20px;
+            background: radial-gradient(circle at center, #231238 0%, #050308 100%);
+            padding: 30px;
         }
 
         .menu-logo {
-            font-size: 3.2rem;
-            margin-bottom: 5px;
+            font-size: 4rem;
+            margin-bottom: 10px;
             animation: floatLogo 3s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px rgba(255, 112, 166, 0.8));
+            filter: drop-shadow(0 0 25px rgba(255, 112, 166, 0.9));
         }
 
         @keyframes floatLogo {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            50% { transform: translateY(-12px); }
         }
 
         #main-menu h2 {
-            font-size: 1.6rem;
-            margin: 5px 0;
+            font-size: 2rem;
+            margin: 5px 0 15px 0;
             background: linear-gradient(135deg, #ff70a6, #ffb703);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 10px rgba(255, 112, 166, 0.4));
+            filter: drop-shadow(0 0 15px rgba(255, 112, 166, 0.6));
         }
 
         .welcome-msg {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #ffd1dc;
-            margin-bottom: 15px;
+            margin-bottom: 25px;
             font-weight: 500;
-            max-width: 330px;
-            line-height: 1.4;
-            background: rgba(255, 112, 166, 0.1);
-            padding: 12px 16px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 112, 166, 0.3);
-            box-shadow: 0 4px 20px rgba(255, 112, 166, 0.15);
+            max-width: 380px;
+            line-height: 1.5;
+            background: rgba(255, 112, 166, 0.12);
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 112, 166, 0.35);
+            box-shadow: 0 4px 20px rgba(255, 112, 166, 0.2);
         }
 
         .level-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
-            max-width: 340px;
-            margin-bottom: 10px;
+            max-width: 380px;
+            margin-bottom: 15px;
         }
 
         .level-card {
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
             border: 2px solid rgba(255, 112, 166, 0.35);
-            border-radius: 14px;
-            padding: 10px 16px;
+            border-radius: 16px;
+            padding: 12px 18px;
             color: white;
             cursor: pointer;
             text-align: left;
@@ -244,70 +244,70 @@
             align-items: center;
             justify-content: space-between;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
 
         .level-card:hover, .level-card:active {
-            background: rgba(255, 112, 166, 0.15);
+            background: rgba(255, 112, 166, 0.2);
             border-color: #ff70a6;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 112, 166, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 112, 166, 0.4);
         }
 
         .level-card h3 {
-            margin: 0 0 3px 0;
-            font-size: 0.95rem;
+            margin: 0 0 4px 0;
+            font-size: 1rem;
             color: #ffb703;
         }
 
         .level-card span {
-            font-size: 0.75rem;
-            color: #a0a0b0;
+            font-size: 0.8rem;
+            color: #b0b0c0;
         }
 
         .level-card .icon-preview {
-            font-size: 1.6rem;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.4));
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
         }
 
         .screen h2 {
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             margin: 0.5rem 0;
             color: #ff70a6;
         }
         #lose-screen h2 { color: #ff4757; }
 
         .screen p {
-            font-size: 0.9rem;
-            max-width: 320px;
-            line-height: 1.4;
+            font-size: 0.95rem;
+            max-width: 340px;
+            line-height: 1.5;
             color: #d0d0e0;
-            margin: 0 0 20px 0;
+            margin: 0 0 25px 0;
         }
 
         .restart-btn {
-            background: linear-gradient(135deg, #ff70a6, #ff3366);
+            background: linear-gradient(135deg, #ff70a6, #ff2a6d);
             color: white;
             border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
-            border-radius: 24px;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            border-radius: 28px;
             cursor: pointer;
             font-weight: bold;
-            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.6);
+            box-shadow: 0 6px 25px rgba(255, 42, 109, 0.7);
             pointer-events: auto;
             transition: transform 0.1s;
         }
         .restart-btn:active { transform: scale(0.95); }
 
         .sound-toggle {
-            margin-top: 10px;
+            margin-top: 12px;
             background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.25);
             color: #fff;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 0.8rem;
+            padding: 9px 18px;
+            border-radius: 14px;
+            font-size: 0.85rem;
             cursor: pointer;
         }
     </style>
@@ -317,7 +317,7 @@
     <header>
         <div class="header-left">
             <button class="menu-btn-small" id="openMenuBtn">🏠 Меню</button>
-            <h1 id="levelTitle">Приключение Шахины</h1>
+            <h1 id="levelTitle">Шахина: AAA Edition</h1>
         </div>
         <div class="hud-info">
             <div class="score-indicator" id="scoreDisplay">💎 0</div>
@@ -330,28 +330,28 @@
         <canvas id="gameCanvas"></canvas>
 
         <div id="main-menu" class="screen">
-            <div class="menu-logo">👑💖✨</div>
+            <div class="menu-logo">👑💎✨</div>
             <h2>Приключение Шахины</h2>
-            <div class="welcome-msg">«Шахина, ты самая умная, невероятная и потрясающая! Эта игра создана с огромной любовью специально для тебя. Покажи всем мастер-класс! 🌟»</div>
+            <div class="welcome-msg">«Добро пожаловать в потрясающий обновленный мир! Абсолютно новые уникальные локации, прорисованные фоны, летающие птицы и потрясающая графика созданы специально для тебя, Шахина! 🌟»</div>
             <div class="level-grid" id="levelGrid"></div>
             <button class="sound-toggle" id="soundToggleBtn">🎵 Музыка: Вкл</button>
         </div>
 
         <div id="win-screen" class="screen">
-            <h2>Великолепно! 🎉</h2>
-            <p id="winScoreText">Ты прошла все главы! Шахина — настоящая королева и победительница! Мы безумно гордимся тобой ❤️👑</p>
+            <h2>Триумф! 🎉</h2>
+            <p id="winScoreText">Ты прошла все новые миры! Шахина — непревзойденная королева видеоигр! Гордимся тобой на 100%! ❤️👑</p>
             <button class="restart-btn" id="winRestart">В главное меню</button>
         </div>
 
         <div id="next-level-screen" class="screen">
-            <h2>Умничка! ✨</h2>
-            <p id="nextLevelText">Глава пройдена! Ты двигаешься просто великолепно. Продолжаем путь?</p>
+            <h2>Великолепно! ✨</h2>
+            <p id="nextLevelText">Уровень пройден безупречно! Отправляемся в следующий удивительный мир?</p>
             <button class="restart-btn" id="nextLevelBtn">Следующий уровень</button>
         </div>
 
         <div id="lose-screen" class="screen">
             <h2>Не сдавайся, Шахина! 💪</h2>
-            <p>Ты у нас самая сильная! Маленькая неудача — это просто шаг к грандиозной победе. Попробуй ещё раз!</p>
+            <p>Ты сможешь преодолеть любое препятствие! Давай попробуем еще разок, победа близко!</p>
             <button class="restart-btn" id="loseRestart">Повторить попытку</button>
         </div>
     </div>
@@ -391,24 +391,24 @@
 
             if (type === 'jump') {
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(220, now);
-                osc.frequency.exponentialRampToValueAtTime(460, now + 0.18);
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(500, now + 0.18);
                 gain.gain.setValueAtTime(0.12, now);
                 gain.gain.linearRampToValueAtTime(0, now + 0.18);
                 osc.start(now);
                 osc.stop(now + 0.18);
             } else if (type === 'gem') {
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(587.33, now);
-                osc.frequency.setValueAtTime(880, now + 0.08);
+                osc.frequency.setValueAtTime(659.25, now);
+                osc.frequency.setValueAtTime(987.77, now + 0.08);
                 gain.gain.setValueAtTime(0.15, now);
                 gain.gain.linearRampToValueAtTime(0, now + 0.25);
                 osc.start(now);
                 osc.stop(now + 0.25);
             } else if (type === 'hit') {
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(150, now);
-                osc.frequency.linearRampToValueAtTime(80, now + 0.2);
+                osc.frequency.setValueAtTime(140, now);
+                osc.frequency.linearRampToValueAtTime(70, now + 0.2);
                 gain.gain.setValueAtTime(0.2, now);
                 gain.gain.linearRampToValueAtTime(0, now + 0.2);
                 osc.start(now);
@@ -433,7 +433,7 @@
         let musicInterval = null;
         function startBGM() {
             if (musicInterval) clearInterval(musicInterval);
-            const songNotes = [329.63, 392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00];
+            const songNotes = [349.23, 440.00, 523.25, 659.25, 523.25, 440.00, 392.00, 440.00];
             let step = 0;
             musicInterval = setInterval(() => {
                 if (!soundEnabled || isInMenu) return;
@@ -456,14 +456,14 @@
                 osc.stop(now + 0.4);
 
                 step = (step + 1) % songNotes.length;
-            }, 450);
+            }, 420);
         }
 
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
-        const VIEW_WIDTH = 680;
-        let VIEW_HEIGHT = 440;
+        const VIEW_WIDTH = 720;
+        let VIEW_HEIGHT = 460;
 
         function resizeCanvas() {
             canvas.width = canvas.parentElement.clientWidth;
@@ -484,42 +484,88 @@
         let floatingTexts = [];
         let particles = [];
         let bgStars = [];
+        let backgroundSceneryElements = [];
 
-        // Генерация красивых мерцающих звезд на фоне
-        for(let i=0; i<60; i++) {
+        for(let i=0; i<80; i++) {
             bgStars.push({
-                x: Math.random() * 8000,
+                x: Math.random() * 10000,
                 y: Math.random() * VIEW_HEIGHT,
-                size: Math.random() * 2.5 + 0.5,
+                size: Math.random() * 2.5 + 0.8,
                 alpha: Math.random(),
-                speed: Math.random() * 0.02 + 0.01
+                speed: Math.random() * 0.02 + 0.008
             });
         }
 
         const player = {
             x: 80,
             y: 0,
-            width: 42,
-            height: 58,
-            speed: 5.5,
+            width: 44,
+            height: 62,
+            speed: 5.8,
             dx: 0,
             dy: 0,
-            jumpPower: -12.5,
+            jumpPower: -13,
             gravity: 0.58,
             grounded: false
         };
 
         let platforms = [];
         let enemies = [];
-        let flag = { x: 0, y: 0, width: 50, height: 100 };
-        let levelLength = 7000;
+        let flag = { x: 0, y: 0, width: 55, height: 110 };
+        let levelLength = 7500;
 
+        // Новые уровни с детальными темами, фонами и летающими/прыгающими птицами/монстрами
         const levelThemes = {
-            1: { name: "Глава 1: Зеленые луга", icon: "🌳", sky1: "#0f0c1b", sky2: "#1d263b", sky3: "#2b4162", ground1: "#0e2a1d", ground2: "#1b4332", brick: "#d45d00", bgType: "trees" },
-            2: { name: "Глава 2: Пустынный каньон", icon: "🏜️", sky1: "#1f0c24", sky2: "#3d1c34", sky3: "#a85507", ground1: "#451a03", ground2: "#78350f", brick: "#b45309", bgType: "canyon" },
-            3: { name: "Глава 3: Темный замок", icon: "🏰", sky1: "#050308", sky2: "#0f0b1a", sky3: "#1e1335", ground1: "#110e1b", ground2: "#221a36", brick: "#6b21a8", bgType: "castle" },
-            4: { name: "Глава 4: Магический лес", icon: "🍄", sky1: "#02040f", sky2: "#170f38", sky3: "#3b0764", ground1: "#06130b", ground2: "#14361e", brick: "#991b1b", bgType: "magic_forest" },
-            5: { name: "Глава 5: Небесный город", icon: "🛸", sky1: "#000308", sky2: "#030f26", sky3: "#022859", ground1: "#020617", ground2: "#0f172a", brick: "#e11d48", bgType: "cyber_city" }
+            1: { 
+                name: "Ур. 1: Кристальная Долина рассвета", 
+                icon: "🌄", 
+                sky1: "#0b1021", sky2: "#1f2942", sky3: "#3b5278", 
+                ground1: "#0a261d", ground2: "#134e38", 
+                platformColor: "#10b981", accentColor: "#34d399",
+                bgType: "crystal_valley",
+                enemyName: "Летающий кристальный птенец",
+                enemyType: "bird_flutter"
+            },
+            2: { 
+                name: "Ур. 2: Небесные Сады Сакуры", 
+                icon: "🌸", 
+                sky1: "#1d0c24", sky2: "#3b174a", sky3: "#6b217a", 
+                ground1: "#3b0730", ground2: "#6b1156", 
+                platformColor: "#ec4899", accentColor: "#f472b6",
+                bgType: "sakura_gardens",
+                enemyName: "Розовая небесная птица",
+                enemyType: "bird_swoop"
+            },
+            3: { 
+                name: "Ур. 3: Затерянный Храм Эфира", 
+                icon: "🏛️", 
+                sky1: "#05111a", sky2: "#0d2b45", sky3: "#1b4965", 
+                ground1: "#102a43", ground2: "#243b53", 
+                platformColor: "#0284c7", accentColor: "#38bdf8",
+                bgType: "ether_temple",
+                enemyName: "Гарпия древнего храма",
+                enemyType: "bird_fly"
+            },
+            4: { 
+                name: "Ур. 4: Огненная Цитадель Дракона", 
+                icon: "🔥", 
+                sky1: "#1a0505", sky2: "#3d0c0c", sky3: "#7f1d1d", 
+                ground1: "#450a0a", ground2: "#7f1d1d", 
+                platformColor: "#f97316", accentColor: "#fb923c",
+                bgType: "dragon_citadel",
+                enemyName: "Огненный феникс",
+                enemyType: "bird_fire"
+            },
+            5: { 
+                name: "Ур. 5: Неоновый Космический Дворец", 
+                icon: "🌌", 
+                sky1: "#02020a", sky2: "#0f0826", sky3: "#2e1065", 
+                ground1: "#090514", ground2: "#1e1b4b", 
+                platformColor: "#8b5cf6", accentColor: "#a78bfa",
+                bgType: "space_palace",
+                enemyName: "Космический дрон-птица",
+                enemyType: "bird_cyber"
+            }
         };
 
         const levelGrid = document.getElementById('levelGrid');
@@ -529,7 +575,7 @@
             card.innerHTML = `
                 <div>
                     <h3>${levelThemes[i].name}</h3>
-                    <span>Начать главу для Шахины</span>
+                    <span>${levelThemes[i].enemyName} на пути</span>
                 </div>
                 <div class="icon-preview">${levelThemes[i].icon}</div>
             `;
@@ -566,54 +612,70 @@
 
         function setupLevel() {
             const groundY = VIEW_HEIGHT - 65;
-            levelLength = 6500 + (currentLevel * 800);
+            levelLength = 7000 + (currentLevel * 900);
 
             platforms = [
                 { x: 0, y: groundY, width: levelLength, height: 65, type: 'ground' }
             ];
 
             enemies = [];
+            backgroundSceneryElements = [];
+
+            // Генерация декоративных деталей фона для максимальной детализации
+            for(let bx = 100; bx < levelLength; bx += 350) {
+                backgroundSceneryElements.push({
+                    x: bx + Math.random() * 80,
+                    y: groundY - (120 + Math.random() * 150),
+                    type: currentLevel
+                });
+            }
             
-            let pCount = Math.floor(levelLength / 230);
+            let pCount = Math.floor(levelLength / 220);
             for (let i = 1; i <= pCount; i++) {
-                let px = 280 + (i * 230) + (Math.random() * 40 - 20);
-                let pWidth = 110 + Math.random() * 45;
+                let px = 300 + (i * 220) + (Math.random() * 30 - 15);
+                let pWidth = 120 + Math.random() * 50;
                 let pHeight = 24;
-                let py = VIEW_HEIGHT - 150 - (i % 2 === 0 ? 65 : 0) - (Math.random() * 25);
+                let py = VIEW_HEIGHT - 160 - (i % 2 === 0 ? 70 : 0) - (Math.random() * 35);
                 
                 platforms.push({ x: px, y: py, width: pWidth, height: pHeight, type: 'brick' });
 
-                if (i % 2 === 0) {
+                // Добавляем летающих/прыгающих птиц и монстров на платформы или в воздух над ними
+                if (i % 2 === 0 || i % 3 === 0) {
                     enemies.push({
-                        x: px + 15,
-                        y: py - 32,
-                        width: 34,
-                        height: 32,
-                        speed: 1.6 + currentLevel * 0.25,
-                        minX: px,
-                        maxX: px + pWidth - 34,
+                        x: px + 20,
+                        y: py - 45 - (Math.random() * 30),
+                        width: 38,
+                        height: 36,
+                        speed: 1.8 + currentLevel * 0.3,
+                        minX: px - 20,
+                        maxX: px + pWidth,
                         dir: 1,
-                        type: currentLevel
+                        type: currentLevel,
+                        floatOffset: Math.random() * 100,
+                        baseY: py - 45
                     });
                 }
             }
 
-            for (let gx = 450; gx < levelLength - 500; gx += 500) {
+            // Дополнительные патрульные враги
+            for (let gx = 500; gx < levelLength - 500; gx += 480) {
                 enemies.push({
                     x: gx,
-                    y: groundY - 32,
-                    width: 34,
-                    height: 32,
-                    speed: 1.7 + currentLevel * 0.2,
-                    minX: gx - 120,
-                    maxX: gx + 140,
+                    y: groundY - 45,
+                    width: 38,
+                    height: 36,
+                    speed: 1.9 + currentLevel * 0.25,
+                    minX: gx - 140,
+                    maxX: gx + 160,
                     dir: 1,
-                    type: currentLevel
+                    type: currentLevel,
+                    floatOffset: Math.random() * 100,
+                    baseY: groundY - 45
                 });
             }
 
             flag.x = levelLength - 400;
-            flag.y = groundY - 100;
+            flag.y = groundY - 110;
 
             player.x = 80;
             player.y = groundY - player.height;
@@ -728,7 +790,7 @@
                     player.y + player.height > p.y
                 ) {
                     if (player.dx > 0) player.x = p.x - player.width;
-                    else if (player.dx < 0) player.x = p.x + p.width;
+                    else if (player.dx < 0) player.x = p.x + player.width;
                 }
             });
 
@@ -752,9 +814,14 @@
                 }
             });
 
+            // Обновление врагов (летающие и прыгающие птицы/монстры)
             enemies.forEach(en => {
                 en.x += en.speed * en.dir;
                 if (en.x > en.maxX || en.x < en.minX) en.dir *= -1;
+                
+                // Синусоидальное полетное движение для птиц
+                en.floatOffset += 0.08;
+                en.y = en.baseY + Math.sin(en.floatOffset) * 18;
 
                 if (
                     player.x < en.x + en.width &&
@@ -762,22 +829,22 @@
                     player.y < en.y + en.height &&
                     player.y + player.height > en.y
                 ) {
-                    if (player.dy > 0 && player.y + player.height - player.dy <= en.y + 14) {
+                    if (player.dy > 0 && player.y + player.height - player.dy <= en.y + 16) {
                         enemies.splice(enemies.indexOf(en), 1);
-                        player.dy = -10;
+                        player.dy = -11;
                         score += 1;
                         updateHUD();
                         playSound('gem');
-                        floatingTexts.push({ x: en.x, y: en.y - 10, text: "+1 💎", alpha: 1.0 });
+                        floatingTexts.push({ x: en.x, y: en.y - 12, text: "+1 💎", alpha: 1.0 });
 
-                        for (let i = 0; i < 12; i++) {
+                        for (let i = 0; i < 14; i++) {
                             particles.push({
-                                x: en.x + 17,
-                                y: en.y + 16,
-                                vx: (Math.random() - 0.5) * 8,
-                                vy: (Math.random() - 0.5) * 8,
+                                x: en.x + 20,
+                                y: en.y + 18,
+                                vx: (Math.random() - 0.5) * 9,
+                                vy: (Math.random() - 0.5) * 9,
                                 alpha: 1.0,
-                                color: '#4ade80'
+                                color: '#34d399'
                             });
                         }
                     } else {
@@ -785,8 +852,8 @@
                             lives--;
                             updateHUD();
                             playSound('hit');
-                            invulnerableTimer = 60;
-                            player.dy = -8;
+                            invulnerableTimer = 65;
+                            player.dy = -9;
                             if (lives <= 0) {
                                 gameOver = true;
                                 document.getElementById('lose-screen').style.display = 'flex';
@@ -813,11 +880,11 @@
                 playSound('win');
                 if (currentLevel < 5) {
                     levelCleared = true;
-                    document.getElementById('nextLevelText').innerText = `Шахина, ты блестяще прошла главу ${currentLevel}! Собрано кристаллов: ${score}. Ты великолепна!`;
+                    document.getElementById('nextLevelText').innerText = `Шахина, ты блестяще покорила главу ${currentLevel}! Собрано сокровищ: ${score}. Невероятно!`;
                     document.getElementById('next-level-screen').style.display = 'flex';
                 } else {
                     gameWon = true;
-                    document.getElementById('winScoreText').innerText = `Ура! Все 5 глав позади! Шахина — самая умная, талантливая и потрясающая принцесса! Итоговый счет: ${score} 💎`;
+                    document.getElementById('winScoreText').innerText = `Потрясающе! Все 5 миров пройдены! Шахина — самая умная, легендарная и великолепная принцесса! Итоговый счет: ${score} 💎`;
                     document.getElementById('win-screen').style.display = 'flex';
                 }
             }
@@ -843,173 +910,206 @@
                 return;
             }
 
-            // Рендер звезд на фоне
+            // Мерцающие звезды
             bgStars.forEach(star => {
                 star.alpha += star.speed;
                 if(star.alpha > 1 || star.alpha < 0.2) star.speed *= -1;
                 ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-                ctx.fillRect((star.x - cameraX * 0.3) % levelLength, star.y, star.size, star.size);
+                ctx.fillRect((star.x - cameraX * 0.25) % levelLength, star.y, star.size, star.size);
             });
 
             ctx.save();
             ctx.translate(-cameraX, 0);
 
-            // Продвинутый параллакс-фон
+            // Уникальный красивый детальный фон для каждого уровня
             const bgType = theme.bgType;
-            if (bgType === "trees") {
-                ctx.fillStyle = 'rgba(45, 106, 79, 0.45)';
-                for (let hx = 0; hx < levelLength; hx += 320) {
+            if (bgType === "crystal_valley") {
+                ctx.fillStyle = 'rgba(52, 211, 153, 0.25)';
+                for (let hx = 0; hx < levelLength; hx += 300) {
                     ctx.beginPath();
-                    ctx.arc(hx, VIEW_HEIGHT - 65, 190, Math.PI, 0, false);
+                    ctx.moveTo(hx, VIEW_HEIGHT - 65);
+                    ctx.lineTo(hx + 150, VIEW_HEIGHT - 320);
+                    ctx.lineTo(hx + 300, VIEW_HEIGHT - 65);
                     ctx.fill();
                 }
-                ctx.fillStyle = 'rgba(82, 183, 136, 0.3)';
-                for (let dx = 80; dx < levelLength; dx += 260) {
-                    ctx.fillRect(dx, VIEW_HEIGHT - 230, 26, 165);
+            } else if (bgType === "sakura_gardens") {
+                ctx.fillStyle = 'rgba(236, 72, 153, 0.22)';
+                for (let sx = 50; sx < levelLength; sx += 340) {
+                    ctx.fillRect(sx, VIEW_HEIGHT - 310, 22, 245);
                     ctx.beginPath();
-                    ctx.arc(dx + 13, VIEW_HEIGHT - 230, 55, 0, Math.PI * 2);
+                    ctx.arc(sx + 11, VIEW_HEIGHT - 310, 65, 0, Math.PI * 2);
                     ctx.fill();
                 }
-            } else if (bgType === "canyon") {
-                ctx.fillStyle = 'rgba(180, 83, 9, 0.4)';
-                for (let cx = 40; cx < levelLength; cx += 380) {
-                    ctx.fillRect(cx, VIEW_HEIGHT - 290, 130, 225);
+            } else if (bgType === "ether_temple") {
+                ctx.fillStyle = 'rgba(2, 132, 199, 0.25)';
+                for (let tx = 80; tx < levelLength; tx += 400) {
+                    ctx.fillRect(tx, VIEW_HEIGHT - 350, 110, 285);
                     ctx.beginPath();
-                    ctx.moveTo(cx - 30, VIEW_HEIGHT - 290);
-                    ctx.lineTo(cx + 65, VIEW_HEIGHT - 370);
-                    ctx.lineTo(cx + 160, VIEW_HEIGHT - 290);
+                    ctx.arc(tx + 55, VIEW_HEIGHT - 350, 55, Math.PI, 0, false);
                     ctx.fill();
                 }
-            } else if (bgType === "castle") {
-                ctx.fillStyle = 'rgba(107, 33, 168, 0.35)';
-                for (let bx = 120; bx < levelLength; bx += 480) {
-                    ctx.fillRect(bx, VIEW_HEIGHT - 340, 150, 275);
-                    for (let zx = bx; zx < bx + 150; zx += 30) {
-                        ctx.fillRect(zx, VIEW_HEIGHT - 365, 18, 25);
-                    }
-                    ctx.fillStyle = 'rgba(255, 214, 10, 0.4)';
-                    ctx.fillRect(bx + 25, VIEW_HEIGHT - 260, 28, 50);
-                    ctx.fillRect(bx + 95, VIEW_HEIGHT - 260, 28, 50);
-                    ctx.fillStyle = 'rgba(107, 33, 168, 0.35)';
-                }
-            } else if (bgType === "magic_forest") {
-                ctx.fillStyle = 'rgba(153, 27, 27, 0.35)';
-                for (let fx = 90; fx < levelLength; fx += 300) {
-                    ctx.fillRect(fx + 20, VIEW_HEIGHT - 250, 22, 185);
+            } else if (bgType === "dragon_citadel") {
+                ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+                for (let dx = 60; dx < levelLength; dx += 360) {
                     ctx.beginPath();
-                    ctx.arc(fx + 31, VIEW_HEIGHT - 250, 70, 0, Math.PI * 2);
+                    ctx.moveTo(dx, VIEW_HEIGHT - 65);
+                    ctx.lineTo(dx + 70, VIEW_HEIGHT - 340);
+                    ctx.lineTo(dx + 140, VIEW_HEIGHT - 65);
                     ctx.fill();
                 }
-            } else if (bgType === "cyber_city") {
-                ctx.fillStyle = 'rgba(2, 6, 23, 0.7)';
-                for (let rx = 70; rx < levelLength; rx += 360) {
-                    ctx.fillRect(rx, VIEW_HEIGHT - 360, 95, 295);
-                    ctx.fillStyle = 'rgba(225, 29, 72, 0.7)';
-                    ctx.fillRect(rx + 10, VIEW_HEIGHT - 300, 75, 6);
-                    ctx.fillRect(rx + 10, VIEW_HEIGHT - 190, 75, 6);
-                    ctx.fillStyle = 'rgba(2, 6, 23, 0.7)';
+            } else if (bgType === "space_palace") {
+                ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                for (let px = 90; px < levelLength; px += 380) {
+                    ctx.fillRect(px, VIEW_HEIGHT - 380, 90, 315);
+                    ctx.fillStyle = 'rgba(236, 72, 153, 0.5)';
+                    ctx.fillRect(px + 15, VIEW_HEIGHT - 310, 60, 8);
+                    ctx.fillRect(px + 15, VIEW_HEIGHT - 210, 60, 8);
+                    ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
                 }
             }
 
-            // Платформы с детальной текстурой и тенями
+            // Детальные элементы декораций на заднем плане
+            backgroundSceneryElements.forEach(sc => {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+                ctx.beginPath();
+                ctx.arc(sc.x, sc.y, 25, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Платформы с прорисовкой
             platforms.forEach(p => {
                 if (p.type === 'ground') {
                     ctx.fillStyle = theme.ground1;
                     ctx.fillRect(p.x, p.y, p.width, p.height);
                     ctx.fillStyle = theme.ground2;
-                    ctx.fillRect(p.x, p.y, p.width, 20);
+                    ctx.fillRect(p.x, p.y, p.width, 22);
                     
-                    ctx.fillStyle = '#4ade80';
-                    for (let tx = p.x; tx < p.x + p.width; tx += 28) {
-                        ctx.fillRect(tx, p.y, 14, 6);
+                    ctx.fillStyle = theme.accentColor;
+                    for (let tx = p.x; tx < p.x + p.width; tx += 30) {
+                        ctx.fillRect(tx, p.y, 15, 6);
                     }
                 } else {
                     ctx.fillStyle = 'rgba(0,0,0,0.5)';
-                    ctx.fillRect(p.x + 5, p.y + p.height, p.width, 6);
+                    ctx.fillRect(p.x + 6, p.y + p.height, p.width, 6);
 
-                    ctx.fillStyle = theme.brick;
+                    ctx.fillStyle = theme.platformColor;
                     ctx.fillRect(p.x, p.y, p.width, p.height);
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                    ctx.fillStyle = 'rgba(255,255,255,0.25)';
                     ctx.fillRect(p.x, p.y, p.width, 6);
 
                     ctx.fillStyle = 'rgba(0,0,0,0.35)';
-                    for (let bx = p.x + 22; bx < p.x + p.width; bx += 36) {
+                    for (let bx = p.x + 24; bx < p.x + p.width; bx += 38) {
                         ctx.fillRect(bx, p.y + 6, 3, p.height - 6);
                     }
 
-                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillStyle = theme.accentColor;
                     ctx.fillRect(p.x, p.y, p.width, 2);
                 }
             });
 
-            // Враги с неоновыми контурами
+            // Враги: Летающие и прыгающие птицы / монстры для каждого уровня
             enemies.forEach(en => {
                 const ex = en.x;
                 const ey = en.y;
 
+                ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                ctx.beginPath();
+                ctx.ellipse(ex + 19, ey + 42, 14, 5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
                 if (en.type === 1) {
-                    ctx.fillStyle = '#ef4444';
+                    // Кристальная птица
+                    ctx.fillStyle = '#34d399';
                     ctx.beginPath();
-                    ctx.arc(ex + 17, ey + 16, 16, 0, Math.PI * 2);
+                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.fillStyle = '#ff70a6';
-                    ctx.fillRect(ex + 12, ey + 16, 10, 16);
+                    // Крылья
+                    ctx.fillStyle = '#10b981';
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 4, ey + 18);
+                    ctx.lineTo(ex - 10, ey + 6 + Math.sin(en.floatOffset * 2) * 10);
+                    ctx.lineTo(ex + 10, ey + 24);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 34, ey + 18);
+                    ctx.lineTo(ex + 48, ey + 6 + Math.sin(en.floatOffset * 2) * 10);
+                    ctx.lineTo(ex + 28, ey + 24);
+                    ctx.fill();
+                    // Клюв и глаза
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(en.dir > 0 ? ex + 28 : ex + 2, ey + 16, 8, 5);
                     ctx.fillStyle = '#fff';
-                    ctx.fillRect(ex + 8, ey + 10, 6, 6);
-                    ctx.fillRect(ex + 20, ey + 10, 6, 6);
-                    ctx.fillStyle = '#000';
-                    ctx.fillRect(ex + 10, ey + 12, 2, 3);
-                    ctx.fillRect(ex + 22, ey + 12, 2, 3);
+                    ctx.fillRect(ex + 12, ey + 12, 5, 5);
+                    ctx.fillRect(ex + 22, ey + 12, 5, 5);
                 } else if (en.type === 2) {
-                    ctx.fillStyle = '#d97706';
-                    ctx.fillRect(ex + 4, ey + 12, 26, 16);
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.fillRect(ex + 8, ey + 6, 14, 10);
-                    ctx.strokeStyle = '#d97706';
-                    ctx.lineWidth = 4;
+                    // Розовая птица сакуры
+                    ctx.fillStyle = '#f472b6';
                     ctx.beginPath();
-                    ctx.moveTo(ex + 28, ey + 16);
-                    ctx.quadraticCurveTo(ex + 38, ey, ex + 32, ey - 10);
-                    ctx.stroke();
-                } else if (en.type === 3) {
-                    ctx.fillStyle = '#7c3aed';
-                    ctx.beginPath();
-                    ctx.arc(ex + 17, ey + 16, 12, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillStyle = '#8b5cf6';
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 5, ey + 12);
-                    ctx.lineTo(ex - 6, ey + 4);
-                    ctx.lineTo(ex + 5, ey + 22);
-                    ctx.fill();
-                    ctx.beginPath();
-                    ctx.moveTo(ex + 29, ey + 12);
-                    ctx.lineTo(ex + 40, ey + 4);
-                    ctx.lineTo(ex + 29, ey + 22);
-                    ctx.fill();
-                    ctx.fillStyle = '#f43f5e';
-                    ctx.fillRect(ex + 11, ey + 12, 3, 3);
-                    ctx.fillRect(ex + 20, ey + 12, 3, 3);
-                } else if (en.type === 4) {
-                    ctx.fillStyle = '#9333ea';
-                    ctx.beginPath();
-                    ctx.arc(ex + 17, ey + 12, 16, Math.PI, 0, false);
+                    ctx.arc(ex + 19, ey + 18, 16, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#ec4899';
-                    ctx.fillRect(ex + 8, ey + 12, 18, 16);
-                    ctx.fillStyle = '#fff';
-                    ctx.fillRect(ex + 10, ey + 4, 4, 4);
-                    ctx.fillRect(ex + 20, ey + 6, 5, 4);
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 4, ey + 16);
+                    ctx.lineTo(ex - 12, ey + 2 + Math.sin(en.floatOffset * 2) * 12);
+                    ctx.lineTo(ex + 12, ey + 22);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 34, ey + 16);
+                    ctx.lineTo(ex + 50, ey + 2 + Math.sin(en.floatOffset * 2) * 12);
+                    ctx.lineTo(ex + 26, ey + 22);
+                    ctx.fill();
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(en.dir > 0 ? ex + 29 : ex + 1, ey + 16, 9, 5);
+                } else if (en.type === 3) {
+                    // Гарпия храма
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#0284c7';
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 2, ey + 15);
+                    ctx.lineTo(ex - 14, ey + 8 + Math.sin(en.floatOffset * 2) * 10);
+                    ctx.lineTo(ex + 10, ey + 22);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 36, ey + 15);
+                    ctx.lineTo(ex + 52, ey + 8 + Math.sin(en.floatOffset * 2) * 10);
+                    ctx.lineTo(ex + 28, ey + 22);
+                    ctx.fill();
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(ex + 12, ey + 13, 5, 5);
+                    ctx.fillRect(ex + 22, ey + 13, 5, 5);
+                } else if (en.type === 4) {
+                    // Огненный феникс
+                    ctx.fillStyle = '#fb923c';
+                    ctx.beginPath();
+                    ctx.arc(ex + 19, ey + 18, 16, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#f97316';
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 4, ey + 16);
+                    ctx.lineTo(ex - 12, ey + 4 + Math.sin(en.floatOffset * 2) * 12);
+                    ctx.lineTo(ex + 12, ey + 24);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 34, ey + 16);
+                    ctx.lineTo(ex + 50, ey + 4 + Math.sin(en.floatOffset * 2) * 12);
+                    ctx.lineTo(ex + 26, ey + 24);
+                    ctx.fill();
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(ex + 10, ey + 10, 6, 6);
                 } else {
-                    ctx.fillStyle = '#1e293b';
-                    ctx.fillRect(ex + 4, ey + 6, 26, 22);
+                    // Космический дрон-птица
+                    ctx.fillStyle = '#a78bfa';
+                    ctx.beginPath();
+                    ctx.arc(ex + 19, ey + 18, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#8b5cf6';
+                    ctx.fillRect(ex + 2, ey + 14, 34, 8);
                     ctx.fillStyle = '#f43f5e';
-                    ctx.fillRect(ex + 10, ey + 12, 14, 6);
-                    ctx.fillStyle = '#fff';
-                    ctx.fillRect(ex + 14, ey + 14, 6, 2);
-                    ctx.fillStyle = '#64748b';
-                    ctx.fillRect(ex + 2, ey + 24, 30, 6);
+                    ctx.fillRect(ex + 14, ey + 15, 10, 6);
                 }
             });
 
@@ -1021,58 +1121,74 @@
                 ctx.globalAlpha = 1.0;
             });
 
-            // Тексты бонусов
+            // Всплывающие тексты очков
             floatingTexts.forEach(ft => {
-                ctx.fillStyle = `rgba(74, 222, 128, ${ft.alpha})`;
+                ctx.fillStyle = `rgba(52, 211, 153, ${ft.alpha})`;
                 ctx.font = 'bold 18px sans-serif';
-                ctx.shadowColor = '#4ade80';
-                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#34d399';
+                ctx.shadowBlur = 10;
                 ctx.fillText(ft.text, ft.x, ft.y);
                 ctx.shadowBlur = 0;
             });
 
-            // Флаг
+            // Финишный флаг
             ctx.fillStyle = '#ff70a6';
             ctx.fillRect(flag.x, flag.y, flag.width, flag.height);
             ctx.fillStyle = '#ff97b7';
-            ctx.fillRect(flag.x - 8, flag.y - 45, flag.width + 16, 45);
-            ctx.font = '42px sans-serif';
-            ctx.fillText('💖', flag.x + 2, flag.y - 52);
+            ctx.fillRect(flag.x - 10, flag.y - 50, flag.width + 20, 50);
+            ctx.font = '46px sans-serif';
+            ctx.fillText('👑', flag.x + 2, flag.y - 56);
 
-            // Шахина (улучшенный детализированный персонаж)
+            // ОБНОВЛЕННАЯ МОДЕЛЬКА ПРИНЦЕССЫ ШАХИНЫ (Детальная в стиле AAA)
             if (invulnerableTimer === 0 || Math.floor(invulnerableTimer / 5) % 2 === 0) {
                 const px = player.x;
                 const py = player.y;
 
-                ctx.fillStyle = 'rgba(0,0,0,0.35)';
+                // Тень персонажа
+                ctx.fillStyle = 'rgba(0,0,0,0.4)';
                 ctx.fillRect(px + 4, py + player.height - 4, player.width - 8, 5);
 
-                // Платье
-                ctx.fillStyle = '#ff3366';
-                ctx.fillRect(px + 6, py + 22, player.width - 12, player.height - 22);
-                ctx.fillStyle = '#ff668a';
-                ctx.fillRect(px + 2, py + 46, player.width - 4, 12);
+                // Пышное бальное платье принцессы с градиентом
+                ctx.fillStyle = '#ff2a6d';
+                ctx.fillRect(px + 6, py + 24, player.width - 12, player.height - 24);
+                ctx.fillStyle = '#ff70a6';
+                ctx.fillRect(px + 2, py + 48, player.width - 4, 14);
+                
+                // Корсет платья
+                ctx.fillStyle = '#ffd1dc';
+                ctx.fillRect(px + 10, py + 24, player.width - 20, 14);
 
                 // Голова / лицо
                 ctx.fillStyle = '#ffb703';
-                ctx.fillRect(px + 6, py + 4, player.width - 12, 20);
+                ctx.fillRect(px + 7, py + 4, player.width - 14, 22);
 
-                ctx.fillStyle = '#ffe5ec';
-                ctx.fillRect(px + 9, py + 9, player.width - 18, 13);
+                ctx.fillStyle = '#fff0f3';
+                ctx.fillRect(px + 10, py + 10, player.width - 20, 14);
                 ctx.fillStyle = '#1e1b4b';
-                ctx.fillRect(px + 12, py + 13, 3, 4);
-                ctx.fillRect(px + 27, py + 13, 3, 4);
+                ctx.fillRect(px + 13, py + 14, 3, 4);
+                ctx.fillRect(px + 28, py + 14, 3, 4);
+                
+                // Румянец
+                ctx.fillStyle = '#ff70a6';
+                ctx.fillRect(px + 11, py + 19, 4, 2);
+                ctx.fillRect(px + 29, py + 19, 4, 2);
 
-                // Корона принцессы
+                // Корона принцессы (высоко детализированная золотая с драгоценностями)
                 ctx.fillStyle = '#fbbf24';
                 ctx.beginPath();
                 ctx.moveTo(px + 6, py + 4);
-                ctx.lineTo(px + 12, py - 6);
-                ctx.lineTo(px + 21, py + 2);
-                ctx.lineTo(px + 30, py - 6);
-                ctx.lineTo(px + 36, py + 4);
+                ctx.lineTo(px + 11, py - 8);
+                ctx.lineTo(px + 17, py + 1);
+                ctx.lineTo(px + 22, py - 10);
+                ctx.lineTo(px + 27, py + 1);
+                ctx.lineTo(px + 33, py - 8);
+                ctx.lineTo(px + 38, py + 4);
                 ctx.closePath();
                 ctx.fill();
+
+                // Драгоценный камень на короне
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(px + 20, py - 4, 4, 4);
             }
 
             ctx.restore();
